@@ -1,0 +1,1149 @@
+Legajo  Nombre                            Monto préstamo  Cuota mensual  Cuota actual
+1724    SUAREZ, MARCELO ANTONIO           50000           25000          1/2
+2157    ROMANO GABRIELA                   75000           25000          2/3
+2197    DIAZ RUBEN                        75000           25000          3/3
+1044    RIVADEO, HECTOR ELOY              150000          50000          2/3
+1123    YOSSEN, TERESA ISABEL             100000          50000          2/2
+1187    RODRIGUEZ, ANGEL EDUARDO          75000           25000          3/3
+1187    RODRIGUEZ, ANGEL EDUARDO          75000           25000          1/3
+1388    RODRIGUEZ, VICTOR HUGO            100000          50000          1/2
+1531    VASQUEZ, MIGUEL ALBERTO           150000          50000          3/3
+1626    NIEVA, JUSTINO PABLO              150000          50000          2/3
+1691    ALMARAZ, RICARDO DARIO            150000          50000          2/3
+1715    MORILLO, JAVIER ANGEL             150000          50000          3/3
+1729    PAZ, ELIANA NATALIA               150000          50000          3/3
+1738    DEMAY, CARMEN DEL VALLE           150000          50000          3/3
+1745    MORENO, LUIS CEFERINO             150000          50000          2/3
+1763    ROMANO, PABLO ANTONIO             150000          50000          2/3
+1803    FERNANDEZ, JOSE AMERICO           150000          50000          2/3
+1824    ISMAEL, JOSE RICARDO              150000          50000          3/3
+1839    ALE, MIGUEL ANGEL                 150000          50000          1/3
+1867    AVILA, VERONICA NATALIA DEL       150000          50000          3/3
+2090    ZARATE ADOLFO ENRIQUE             150000          50000          1/3
+2101    MARQUEZ MARIA JOSE                150000          50000          3/3
+2105    GIMENEZ ALBERTO RENE              150000          50000          3/3
+2115    TOLEDO CAMILA SOLEDAD             150000          50000          3/3
+2142    CORREA NICOLASA                   150000          50000          3/3
+2200    CALDERON CARLOS                   150000          50000          3/3
+2225    MOYANO INOCENCIO CARLOS           150000          50000          1/3
+2441    POLI , FRANCO DAMIAN              150000          50000          2/3
+2457    RODRIGUEZ  , NANCY CRISTINA       150000          50000          3/3
+2480    COSTILLA , LUIS ALBERTO           150000          50000          3/3
+2484    RODRIGUEZ , DANIEL GUILLERMO      150000          50000          3/3
+2499    AVILA , RODRIGO ALEJANDRO         150000          50000          3/3
+2522    GALVAN , MARIO OSCAR              150000          50000          2/3
+2567    TOLEDO , ROXANA CAROLINA          150000          50000          3/3
+2583    JUAREZ , ROBERTO SOLANO           150000          50000          3/3
+2620    VASQUEZ , OSCAR ISAIAS            150000          50000          3/3
+2644    TORRES, MIGUEL ANGEL              150000          50000          1/3
+2676    BREDICE JONATAN SANTI             150000          50000          1/3
+2710    MEDINA CLAUDIO NORBERTO           150000          50000          2/3
+2742    PALOMA CAROLINA DE LOS ANGELES    150000          50000          3/3
+2778    ALONSO JESUS NAZARENO             150000          50000          2/3
+2789    ARDILES HECTOR                    150000          50000          3/3
+2823    COSTILLA GASTON ALEJANDRO         150000          50000          2/3
+2837    DOMINGUEZ MIRTA DEL VALLE         150000          50000          2/3
+2960    ANDRADA MIRIAM                    150000          50000          2/3
+2979    VAZQUEZ ENRIQUE ALEJANDRO         150000          50000          2/3
+2988    BAEZ MANUEL MARCELO               150000          50000          1/3
+3337    VAQUERA, ANGEL MANUEL             150000          50000          2/3
+3341    BARROZO, RUBEN EDUARDO            150000          50000          1/3
+3352    LOPEZ WIERNA, MARIA ANGELINA      150000          50000          3/3
+3353    ABRAHAM, DEBORA MARIA LUISA       150000          50000          2/3
+3656    ALBORNOZ LIBERATA DEL C.          150000          50000          1/3
+3663    CORDOBA ANGELA MARGARITA          150000          50000          2/3
+3670    AGÜERO ANALIA MABEL               150000          50000          2/3
+3695    DUARTE SANDRA NOEMI               150000          50000          3/3
+3714    JUAREZ FRANCISCA CECI             150000          50000          1/3
+3724    MARTINEZ GISSELL                  150000          50000          2/3
+3727    MEDINA GUIDO EMANUEL              150000          50000          2/3
+3747    ROMERO LEISA SILVANA              150000          50000          3/3
+3764    ALCARAZ YANINA SOLEDAD            150000          50000          3/3
+3781    TESEIRA CESAR LEANDRO             150000          50000          2/3
+3837    LOPEZ MIRIAM                      150000          50000          1/3
+3865    CORDOBA GABRIELA                  150000          50000          3/3
+3871    SOLORZANO NOEMI NORMA LORENA      150000          50000          3/3
+4077    MIRANDA EMILSE                    150000          50000          1/3
+4128    VALDEZ NORA NOEMI                 150000          50000          1/3
+2372    ARGAÑARAZ , JONATAN ROBERTO       75000           25000          2/3
+2372    ARGAÑARAZ , JONATAN ROBERTO       150000          50000          1/3
+2545    ORTIZ , MARIO LUIS                150000          50000          2/3
+2545    ORTIZ , MARIO LUIS                75000           25000          1/3
+2611    NIEVA , JOSE ROLANDO              150000          50000          3/3
+2611    NIEVA , JOSE ROLANDO              75000           25000          1/3
+2667    NUÑEZ LUCAS JOSE GABRIEL          150000          50000          3/3
+2667    NUÑEZ LUCAS JOSE GABRIEL          75000           25000          2/3
+2839    ELIAS RAUL MARCELO                75000           25000          3/3
+2839    ELIAS RAUL MARCELO                75000           25000          1/3
+2839    ELIAS RAUL MARCELO                75000           25000          1/3
+4085    VALLEJO MARIO GABRIEL             225000          75000          1/3
+1003    GONZALEZ MANUEL                   150000          50000          3/3
+1003    GONZALEZ MANUEL                   150000          50000          2/3
+1236    ROBLES, OSCAR ANTONIO             150000          50000          2/3
+1236    ROBLES, OSCAR ANTONIO             150000          50000          1/3
+1370    AVILA, HECTOR HUGO                150000          50000          2/3
+1370    AVILA, HECTOR HUGO                150000          50000          1/3
+1499    LOPEZ, MARIELA DEL CARMEN         200000          100000         1/2
+1593    CRUZ, SANDRA RAQUEL               100000          50000          2/2
+1593    CRUZ, SANDRA RAQUEL               100000          50000          1/2
+1714    TORRES, NOEMI MATILDE             150000          50000          2/3
+1714    TORRES, NOEMI MATILDE             150000          50000          1/3
+1718    PAEZ, RUBEN ORLANDO               150000          50000          3/3
+1718    PAEZ, RUBEN ORLANDO               150000          50000          2/3
+1720    AMADO, ALEJANDRO JAVIER           150000          50000          3/3
+1720    AMADO, ALEJANDRO JAVIER           150000          50000          2/3
+1726    ACOSTA, TERESA LILIANA            200000          100000         1/2
+1742    FIGUEROA, LUIS SEBASTIAN          150000          50000          2/3
+1742    FIGUEROA, LUIS SEBASTIAN          150000          50000          1/3
+1789    GARCIA, MARTIN ADRIAN             150000          50000          2/3
+1789    GARCIA, MARTIN ADRIAN             150000          50000          1/3
+1791    MERELES, EUSEBIA                  150000          50000          3/3
+1791    MERELES, EUSEBIA                  150000          50000          2/3
+1800    GONZALEZ, CESAR ESTEBAN           150000          50000          2/3
+1800    GONZALEZ, CESAR ESTEBAN           150000          50000          1/3
+1842    ROMERO, WALTER NORBERTO           300000          100000         2/3
+1850    ORELLANA, RAMONA ESTELA           150000          50000          3/3
+1850    ORELLANA, RAMONA ESTELA           150000          50000          2/3
+1861    FACIANO, LUCIA ROMELIA            150000          50000          2/3
+1861    FACIANO, LUCIA ROMELIA            150000          50000          1/3
+1873    GODOY, LUIS IVAN                  150000          50000          3/3
+1873    GODOY, LUIS IVAN                  150000          50000          1/3
+2003    SEGADA LUCAS EMANUEL              300000          100000         2/3
+2015    JUAREZ JUAN JOSE                  150000          50000          3/3
+2015    JUAREZ JUAN JOSE                  150000          50000          1/3
+2042    GARCIA CARLOS EDUARDO             150000          50000          3/3
+2042    GARCIA CARLOS EDUARDO             150000          50000          1/3
+2061    MANSILLA MAURICIO EXEQUIEL        150000          50000          3/3
+2061    MANSILLA MAURICIO EXEQUIEL        150000          50000          1/3
+2073    MENDEZ JOSE IGNACIO               150000          50000          3/3
+2073    MENDEZ JOSE IGNACIO               150000          50000          1/3
+2169    LIZARRAGA VERONICA M.             150000          50000          3/3
+2169    LIZARRAGA VERONICA M.             150000          50000          2/3
+2217    FLORES VICTOR MIGUEL              150000          50000          3/3
+2217    FLORES VICTOR MIGUEL              150000          50000          1/3
+2272    ROMAY YONATAN EMANUEL             150000          50000          3/3
+2272    ROMAY YONATAN EMANUEL             150000          50000          1/3
+2374    BARREIRO , MAXIMILIANO DAVID      150000          50000          3/3
+2374    BARREIRO , MAXIMILIANO DAVID      150000          50000          1/3
+2382    BUSTAMANTE , ERIC ALEXIS          150000          50000          3/3
+2382    BUSTAMANTE , ERIC ALEXIS          150000          50000          2/3
+2433    OLEA , PAOLA ROSANA               150000          50000          3/3
+2433    OLEA , PAOLA ROSANA               150000          50000          2/3
+2462    SALAZAR , HUGO RAMON              150000          50000          3/3
+2462    SALAZAR , HUGO RAMON              150000          50000          2/3
+2464    SEGADA , ROMINA CELESTE           150000          50000          3/3
+2464    SEGADA , ROMINA CELESTE           150000          50000          2/3
+2482    LIZONDO , OSCAR SILVANO ISAAC     150000          50000          3/3
+2482    LIZONDO , OSCAR SILVANO ISAAC     150000          50000          2/3
+2562    SANCHEZ , ANA MARIA               150000          50000          2/3
+2562    SANCHEZ , ANA MARIA               150000          50000          1/3
+2640    RACEDO, ALEJANDRA NOEMI           150000          50000          3/3
+2640    RACEDO, ALEJANDRA NOEMI           150000          50000          1/3
+2708    LUNA ALEJANDRO                    150000          50000          3/3
+2708    LUNA ALEJANDRO                    150000          50000          1/3
+2709    MANSILLA MARIO ALDO               150000          50000          3/3
+2709    MANSILLA MARIO ALDO               150000          50000          2/3
+2816    CORBALAN MARIA DEL CARMEN         150000          50000          2/3
+2816    CORBALAN MARIA DEL CARMEN         150000          50000          1/3
+2853    HEREDIA CARLOS EZEQUIEL           150000          50000          3/3
+2853    HEREDIA CARLOS EZEQUIEL           150000          50000          2/3
+2860    JEREZ FRANCO JESUS                150000          50000          3/3
+2860    JEREZ FRANCO JESUS                150000          50000          2/3
+2890    PEDRAZA JOSE                      150000          50000          3/3
+2890    PEDRAZA JOSE                      150000          50000          2/3
+2947    DEMAY EXEQUIEL                    150000          50000          3/3
+2947    DEMAY EXEQUIEL                    150000          50000          1/3
+2949    SOSA NORMA VICENTA                300000          100000         2/3
+3317    JALIS, IRIS NOELIA                300000          100000         3/3
+3346    HERRERA, JOSEFA PAOLA             150000          50000          3/3
+3346    HERRERA, JOSEFA PAOLA             150000          50000          1/3
+3397    MENA MARIA VIRGINIA               150000          50000          2/3
+3397    MENA MARIA VIRGINIA               150000          50000          1/3
+3604    ARGAÑARAZ BEATRIZ ZULEMA          150000          50000          3/3
+3604    ARGAÑARAZ BEATRIZ ZULEMA          150000          50000          1/3
+3605    ARRIETA ROMINA AYLEN              150000          50000          3/3
+3605    ARRIETA ROMINA AYLEN              150000          50000          2/3
+3626    DIAZ KARINA LORENA                150000          50000          2/3
+3626    DIAZ KARINA LORENA                150000          50000          1/3
+3728    MENDEZ ELBA INES                  150000          50000          3/3
+3728    MENDEZ ELBA INES                  150000          50000          2/3
+3746    ROLDAN EDMUNDO GERMAN             150000          50000          2/3
+3746    ROLDAN EDMUNDO GERMAN             150000          50000          1/3
+3753    VILLAGRA RITA AMALIA              150000          50000          3/3
+3753    VILLAGRA RITA AMALIA              150000          50000          1/3
+3760    CORONEL ANTONELLA DEL LUJAN       150000          50000          3/3
+3760    CORONEL ANTONELLA DEL LUJAN       150000          50000          2/3
+3761    CADONI PATRICIA                   150000          50000          3/3
+3761    CADONI PATRICIA                   150000          50000          2/3
+3787    CORTEZ MIRIAM BEATRIZ             150000          50000          3/3
+3787    CORTEZ MIRIAM BEATRIZ             150000          50000          1/3
+3788    ROBLES FABIAN                     150000          50000          3/3
+3788    ROBLES FABIAN                     150000          50000          1/3
+3799    JUAREZ HUGO DANIEL                150000          50000          3/3
+3799    JUAREZ HUGO DANIEL                150000          50000          2/3
+3802    LEZANA OSVALDO                    150000          50000          3/3
+3802    LEZANA OSVALDO                    150000          50000          1/3
+3855    MEDINA MIRIAM DEL CARMEN          150000          50000          3/3
+3855    MEDINA MIRIAM DEL CARMEN          100000          50000          1/2
+3986    CORTEZ JOSE MARIA                 150000          50000          2/3
+3986    CORTEZ JOSE MARIA                 150000          50000          1/3
+3989    ROJAS VERONICA DEL VALLE          150000          50000          3/3
+3989    ROJAS VERONICA DEL VALLE          150000          50000          1/3
+4026    ROCHA ALDERETE ANDREA             150000          50000          3/3
+4026    ROCHA ALDERETE ANDREA             150000          50000          1/3
+4115    LOPEZ JOSE                        300000          100000         1/3
+2420    MEDINA , DANIEL ANTONIO           150000          50000          3/3
+2420    MEDINA , DANIEL ANTONIO           75000           25000          2/3
+2420    MEDINA , DANIEL ANTONIO           75000           25000          2/3
+2420    MEDINA , DANIEL ANTONIO           75000           25000          1/3
+3748    SACABA FRANCISCO                  150000          50000          3/3
+3748    SACABA FRANCISCO                  75000           25000          2/3
+3748    SACABA FRANCISCO                  150000          50000          1/3
+3998    DIAZ SANTIAGO ESTEBAN             75000           25000          3/3
+3998    DIAZ SANTIAGO ESTEBAN             150000          50000          2/3
+3998    DIAZ SANTIAGO ESTEBAN             150000          50000          1/3
+2483    MONTEROS , DANIEL ALBERTO         150000          50000          3/3
+2483    MONTEROS , DANIEL ALBERTO         150000          50000          2/3
+2483    MONTEROS , DANIEL ALBERTO         135000          45000          1/3
+1076    VELEZ, RICARDO ADRIAN             300000          100000         2/3
+1076    VELEZ, RICARDO ADRIAN             150000          50000          1/3
+1318    LIZARRAGA, FRANCISCO LORENZO      150000          50000          3/3
+1318    LIZARRAGA, FRANCISCO LORENZO      150000          50000          2/3
+1318    LIZARRAGA, FRANCISCO LORENZO      150000          50000          1/3
+1345    PALOMA, OSCAR EDGARDO             150000          50000          3/3
+1345    PALOMA, OSCAR EDGARDO             150000          50000          2/3
+1345    PALOMA, OSCAR EDGARDO             150000          50000          1/3
+1377    MORALES, JUAN CEFERINO            150000          50000          3/3
+1377    MORALES, JUAN CEFERINO            150000          50000          2/3
+1377    MORALES, JUAN CEFERINO            150000          50000          1/3
+1427    ASAD, RAMON DEL JESUS             150000          50000          3/3
+1427    ASAD, RAMON DEL JESUS             150000          50000          2/3
+1427    ASAD, RAMON DEL JESUS             150000          50000          1/3
+1445    VAQUERA, JOSE ANTONIO             150000          50000          2/3
+1445    VAQUERA, JOSE ANTONIO             150000          50000          1/3
+1445    VAQUERA, JOSE ANTONIO             150000          50000          1/3
+1469    ASAD, GRACIELA NOEMI              150000          50000          3/3
+1469    ASAD, GRACIELA NOEMI              150000          50000          2/3
+1469    ASAD, GRACIELA NOEMI              150000          50000          1/3
+1528    JUAREZ, ROQUE ALFREDO             150000          50000          3/3
+1528    JUAREZ, ROQUE ALFREDO             150000          50000          2/3
+1528    JUAREZ, ROQUE ALFREDO             150000          50000          1/3
+1541    LAZARTE, JULIO JOSE AUGUSTO       100000          50000          2/2
+1541    LAZARTE, JULIO JOSE AUGUSTO       100000          50000          2/2
+1541    LAZARTE, JULIO JOSE AUGUSTO       100000          50000          1/2
+1548    MEDINA, OMAR ALBERTO              300000          100000         2/3
+1548    MEDINA, OMAR ALBERTO              150000          50000          1/3
+1596    NAVAS, INES ISABEL                150000          50000          3/3
+1596    NAVAS, INES ISABEL                150000          50000          2/3
+1596    NAVAS, INES ISABEL                150000          50000          1/3
+1617    DIAZ, EDGARDO MARIO MAXIMI        150000          50000          3/3
+1617    DIAZ, EDGARDO MARIO MAXIMI        150000          50000          2/3
+1617    DIAZ, EDGARDO MARIO MAXIMI        150000          50000          1/3
+1683    FUNES, BENJAMIN JESUS             150000          50000          3/3
+1683    FUNES, BENJAMIN JESUS             150000          50000          2/3
+1683    FUNES, BENJAMIN JESUS             150000          50000          2/3
+1686    TULA, ANDREA ELIZABEHT            150000          50000          3/3
+1686    TULA, ANDREA ELIZABEHT            150000          50000          2/3
+1686    TULA, ANDREA ELIZABEHT            150000          50000          1/3
+1688    ELIAS, ANA MARCELA                150000          50000          3/3
+1688    ELIAS, ANA MARCELA                150000          50000          2/3
+1688    ELIAS, ANA MARCELA                150000          50000          1/3
+1699    DIAZ, OSCAR ERNESTO               150000          50000          3/3
+1699    DIAZ, OSCAR ERNESTO               150000          50000          2/3
+1699    DIAZ, OSCAR ERNESTO               150000          50000          1/3
+1703    DELGADO, DIEGO SEBASTIAN          150000          50000          3/3
+1703    DELGADO, DIEGO SEBASTIAN          150000          50000          2/3
+1703    DELGADO, DIEGO SEBASTIAN          150000          50000          1/3
+1712    LEITON, SERGIO DARIO              150000          50000          3/3
+1712    LEITON, SERGIO DARIO              150000          50000          2/3
+1712    LEITON, SERGIO DARIO              150000          50000          1/3
+1727    LAZARTE, MARIA EVA                150000          50000          3/3
+1727    LAZARTE, MARIA EVA                150000          50000          1/3
+1727    LAZARTE, MARIA EVA                150000          50000          1/3
+1736    DECIMA, MIGUEL ANGEL              150000          50000          3/3
+1736    DECIMA, MIGUEL ANGEL              150000          50000          2/3
+1736    DECIMA, MIGUEL ANGEL              150000          50000          1/3
+1743    MEDINA, MATIAS EXEQUIEL           150000          50000          3/3
+1743    MEDINA, MATIAS EXEQUIEL           150000          50000          2/3
+1743    MEDINA, MATIAS EXEQUIEL           150000          50000          1/3
+1757    ALDERETE, PEDRO RUBEN             150000          50000          3/3
+1757    ALDERETE, PEDRO RUBEN             150000          50000          2/3
+1757    ALDERETE, PEDRO RUBEN             150000          50000          1/3
+1759    AVILA, ALEJANDRO DAVID            150000          50000          3/3
+1759    AVILA, ALEJANDRO DAVID            150000          50000          2/3
+1759    AVILA, ALEJANDRO DAVID            150000          50000          1/3
+1761    DELGADO, LUIS HERNAN              100000          50000          2/2
+1761    DELGADO, LUIS HERNAN              100000          50000          2/2
+1761    DELGADO, LUIS HERNAN              100000          50000          1/2
+1762    RODRIGUEZ, CATALINA DEL ROSARI    150000          50000          3/3
+1762    RODRIGUEZ, CATALINA DEL ROSARI    150000          50000          2/3
+1762    RODRIGUEZ, CATALINA DEL ROSARI    150000          50000          1/3
+1769    VALDEZ, JUAN FRANCISCO            150000          50000          3/3
+1769    VALDEZ, JUAN FRANCISCO            150000          50000          2/3
+1769    VALDEZ, JUAN FRANCISCO            150000          50000          1/3
+1774    ROBLES, HUGO GABRIEL              150000          50000          3/3
+1774    ROBLES, HUGO GABRIEL              150000          50000          2/3
+1774    ROBLES, HUGO GABRIEL              150000          50000          1/3
+1780    HEREDIA, ALVARO ROLANDO           150000          50000          3/3
+1780    HEREDIA, ALVARO ROLANDO           150000          50000          2/3
+1780    HEREDIA, ALVARO ROLANDO           150000          50000          1/3
+1782    NIEVA, JORGE LUIS                 150000          50000          3/3
+1782    NIEVA, JORGE LUIS                 150000          50000          2/3
+1782    NIEVA, JORGE LUIS                 150000          50000          1/3
+1792    HAGEMAN, ANAHI ELISABET           100000          50000          2/2
+1792    HAGEMAN, ANAHI ELISABET           200000          100000         1/2
+1798    VELIZ, CARLOS ANTONIO             150000          50000          3/3
+1798    VELIZ, CARLOS ANTONIO             150000          50000          2/3
+1798    VELIZ, CARLOS ANTONIO             150000          50000          1/3
+1820    CORONEL, MARIA EUGENIA            150000          50000          3/3
+1820    CORONEL, MARIA EUGENIA            150000          50000          2/3
+1820    CORONEL, MARIA EUGENIA            150000          50000          1/3
+1838    ROMANO, OSCAR DARIO               150000          50000          3/3
+1838    ROMANO, OSCAR DARIO               150000          50000          2/3
+1838    ROMANO, OSCAR DARIO               150000          50000          1/3
+1844    FERNANDEZ, WALTER ENRIQUE         150000          50000          3/3
+1844    FERNANDEZ, WALTER ENRIQUE         150000          50000          2/3
+1844    FERNANDEZ, WALTER ENRIQUE         150000          50000          1/3
+1851    VALDEZ, ANALIA VERONICA           150000          50000          3/3
+1851    VALDEZ, ANALIA VERONICA           150000          50000          2/3
+1851    VALDEZ, ANALIA VERONICA           150000          50000          1/3
+1856    DIAZ, MARIA DE LOS ANGELES        150000          50000          3/3
+1856    DIAZ, MARIA DE LOS ANGELES        150000          50000          2/3
+1856    DIAZ, MARIA DE LOS ANGELES        150000          50000          1/3
+2023    SANCHEZ FACUNDO                   150000          50000          3/3
+2023    SANCHEZ FACUNDO                   150000          50000          2/3
+2023    SANCHEZ FACUNDO                   150000          50000          1/3
+2054    ROMANO MARIA C.                   150000          50000          3/3
+2054    ROMANO MARIA C.                   150000          50000          2/3
+2054    ROMANO MARIA C.                   150000          50000          1/3
+2059    NIEVA SUSANA                      150000          50000          3/3
+2059    NIEVA SUSANA                      150000          50000          2/3
+2059    NIEVA SUSANA                      150000          50000          1/3
+2070    BARRIONUEVO ROXANA NOEMI          150000          50000          3/3
+2070    BARRIONUEVO ROXANA NOEMI          150000          50000          2/3
+2070    BARRIONUEVO ROXANA NOEMI          150000          50000          1/3
+2117    SMITH FACUNDO NICOLAS             150000          50000          3/3
+2117    SMITH FACUNDO NICOLAS             150000          50000          2/3
+2117    SMITH FACUNDO NICOLAS             150000          50000          1/3
+2119    NIEVA FRANCO DANIEL               150000          50000          3/3
+2119    NIEVA FRANCO DANIEL               150000          50000          2/3
+2119    NIEVA FRANCO DANIEL               150000          50000          1/3
+2120    MADELO GABRIEL                    150000          50000          3/3
+2120    MADELO GABRIEL                    150000          50000          2/3
+2120    MADELO GABRIEL                    150000          50000          1/3
+2145    NORRY EXEQUIEL                    150000          50000          3/3
+2145    NORRY EXEQUIEL                    150000          50000          2/3
+2145    NORRY EXEQUIEL                    150000          50000          1/3
+2151    GONZALEZ MARCIAL BRAIAN           150000          50000          3/3
+2151    GONZALEZ MARCIAL BRAIAN           150000          50000          2/3
+2151    GONZALEZ MARCIAL BRAIAN           150000          50000          1/3
+2213    AHUMADA CEFERINO CLAUDIO ESTEBAN  150000          50000          3/3
+2213    AHUMADA CEFERINO CLAUDIO ESTEBAN  150000          50000          2/3
+2213    AHUMADA CEFERINO CLAUDIO ESTEBAN  150000          50000          1/3
+2239    FERNANDEZ MATIAS ALEJANDRO        100000          50000          2/2
+2239    FERNANDEZ MATIAS ALEJANDRO        100000          50000          1/2
+2239    FERNANDEZ MATIAS ALEJANDRO        150000          50000          1/3
+2249    VAQUERA LUIS DANIEL               150000          50000          3/3
+2249    VAQUERA LUIS DANIEL               150000          50000          2/3
+2249    VAQUERA LUIS DANIEL               150000          50000          1/3
+2256    MEDINA, NANCY PAOLA               150000          50000          3/3
+2256    MEDINA, NANCY PAOLA               150000          50000          2/3
+2256    MEDINA, NANCY PAOLA               150000          50000          1/3
+2257    MORENO, HECTOR ANTONIO            150000          50000          3/3
+2257    MORENO, HECTOR ANTONIO            150000          50000          2/3
+2257    MORENO, HECTOR ANTONIO            150000          50000          1/3
+2259    CORREA, RODRIGO SEBASTIAN         150000          50000          3/3
+2259    CORREA, RODRIGO SEBASTIAN         150000          50000          2/3
+2259    CORREA, RODRIGO SEBASTIAN         150000          50000          1/3
+2303    HEREDIA, MONICA SUSANA            150000          50000          3/3
+2303    HEREDIA, MONICA SUSANA            150000          50000          2/3
+2303    HEREDIA, MONICA SUSANA            150000          50000          1/3
+2361    ANDRADE , PAOLA MAGDALENA         150000          50000          3/3
+2361    ANDRADE , PAOLA MAGDALENA         150000          50000          2/3
+2361    ANDRADE , PAOLA MAGDALENA         150000          50000          1/3
+2376    BARRIONUEVO , EDUARDO FABIAN      150000          50000          3/3
+2376    BARRIONUEVO , EDUARDO FABIAN      150000          50000          2/3
+2376    BARRIONUEVO , EDUARDO FABIAN      150000          50000          1/3
+2383    CAMPISSI , CRISTIAN MAXIMILIAN    150000          50000          3/3
+2383    CAMPISSI , CRISTIAN MAXIMILIAN    150000          50000          2/3
+2383    CAMPISSI , CRISTIAN MAXIMILIAN    150000          50000          1/3
+2388    CRUZ , JUDITH EVANGELINA          150000          50000          3/3
+2388    CRUZ , JUDITH EVANGELINA          150000          50000          2/3
+2388    CRUZ , JUDITH EVANGELINA          150000          50000          1/3
+2393    DIAZ , NANCY DEL VALLE            150000          50000          3/3
+2393    DIAZ , NANCY DEL VALLE            150000          50000          2/3
+2393    DIAZ , NANCY DEL VALLE            150000          50000          1/3
+2398    GOMEZ , ADRIAN DARIO              150000          50000          3/3
+2398    GOMEZ , ADRIAN DARIO              150000          50000          2/3
+2398    GOMEZ , ADRIAN DARIO              150000          50000          1/3
+2402    GONZALEZ , JAVIER OSCAR           150000          50000          3/3
+2402    GONZALEZ , JAVIER OSCAR           150000          50000          2/3
+2402    GONZALEZ , JAVIER OSCAR           150000          50000          1/3
+2403    GONZALEZ , LUIS ALBERTO           150000          50000          3/3
+2403    GONZALEZ , LUIS ALBERTO           150000          50000          2/3
+2403    GONZALEZ , LUIS ALBERTO           150000          50000          2/3
+2406    HERRERA , ALBERTO ENRIQUE         150000          50000          3/3
+2406    HERRERA , ALBERTO ENRIQUE         150000          50000          2/3
+2406    HERRERA , ALBERTO ENRIQUE         150000          50000          1/3
+2414    LIZARRAGA , JOSE FRANCISCO        150000          50000          3/3
+2414    LIZARRAGA , JOSE FRANCISCO        150000          50000          2/3
+2414    LIZARRAGA , JOSE FRANCISCO        150000          50000          1/3
+2419    MEDINA , ARTURO ISMAEL            150000          50000          3/3
+2419    MEDINA , ARTURO ISMAEL            150000          50000          2/3
+2419    MEDINA , ARTURO ISMAEL            150000          50000          1/3
+2430    NIEVA , MARCELO ALFREDO           150000          50000          3/3
+2430    NIEVA , MARCELO ALFREDO           150000          50000          2/3
+2430    NIEVA , MARCELO ALFREDO           150000          50000          1/3
+2456    RODRIGUEZ  , MARIA VIRGINIA       150000          50000          3/3
+2456    RODRIGUEZ  , MARIA VIRGINIA       150000          50000          2/3
+2456    RODRIGUEZ  , MARIA VIRGINIA       150000          50000          1/3
+2461    SACABA , RENE RICARDO             150000          50000          3/3
+2461    SACABA , RENE RICARDO             150000          50000          2/3
+2461    SACABA , RENE RICARDO             150000          50000          1/3
+2468    TORRES , ANA LIA                  150000          50000          3/3
+2468    TORRES , ANA LIA                  150000          50000          2/3
+2468    TORRES , ANA LIA                  150000          50000          1/3
+2470    VALDEZ , JOSE AMERICO             150000          50000          3/3
+2470    VALDEZ , JOSE AMERICO             150000          50000          2/3
+2470    VALDEZ , JOSE AMERICO             150000          50000          1/3
+2517    FERNANDEZ , CYNTIA ROMINA         150000          50000          3/3
+2517    FERNANDEZ , CYNTIA ROMINA         150000          50000          2/3
+2517    FERNANDEZ , CYNTIA ROMINA         150000          50000          1/3
+2536    MEDINA , NELIDA ROSA              150000          50000          3/3
+2536    MEDINA , NELIDA ROSA              150000          50000          2/3
+2536    MEDINA , NELIDA ROSA              150000          50000          1/3
+2539    MORENO , MARIA GABRIELA           150000          50000          3/3
+2539    MORENO , MARIA GABRIELA           150000          50000          2/3
+2539    MORENO , MARIA GABRIELA           150000          50000          1/3
+2543    NORRY , MARIA JOSEFINA            150000          50000          3/3
+2543    NORRY , MARIA JOSEFINA            150000          50000          2/3
+2543    NORRY , MARIA JOSEFINA            150000          50000          1/3
+2551    QUINTEROS , NORMA CRISTINA        150000          50000          3/3
+2551    QUINTEROS , NORMA CRISTINA        150000          50000          2/3
+2551    QUINTEROS , NORMA CRISTINA        150000          50000          1/3
+2553    RACEDO  , PEDRO FERNANDO          150000          50000          3/3
+2553    RACEDO  , PEDRO FERNANDO          150000          50000          2/3
+2553    RACEDO  , PEDRO FERNANDO          150000          50000          1/3
+2556    RODRIGUEZ , ANDREA PAOLA          150000          50000          3/3
+2556    RODRIGUEZ , ANDREA PAOLA          150000          50000          2/3
+2556    RODRIGUEZ , ANDREA PAOLA          150000          50000          1/3
+2568    TORRES , ANA CAROLINA             150000          50000          3/3
+2568    TORRES , ANA CAROLINA             150000          50000          2/3
+2568    TORRES , ANA CAROLINA             150000          50000          1/3
+2570    TULA , LUIS ESTEBAN RAUL          150000          50000          3/3
+2570    TULA , LUIS ESTEBAN RAUL          150000          50000          2/3
+2570    TULA , LUIS ESTEBAN RAUL          150000          50000          1/3
+2571    URUEÑA , WALTER MATEO             150000          50000          3/3
+2571    URUEÑA , WALTER MATEO             150000          50000          2/3
+2571    URUEÑA , WALTER MATEO             150000          50000          1/3
+2574    VELAZQUEZ , BIBIANA BEATRIZ       150000          50000          3/3
+2574    VELAZQUEZ , BIBIANA BEATRIZ       150000          50000          2/3
+2574    VELAZQUEZ , BIBIANA BEATRIZ       150000          50000          1/3
+2580    TEVEZ , JOSE ROBERTO              150000          50000          3/3
+2580    TEVEZ , JOSE ROBERTO              150000          50000          2/3
+2580    TEVEZ , JOSE ROBERTO              150000          50000          1/3
+2600    CORTEZ , JORGE OMAR               150000          50000          3/3
+2600    CORTEZ , JORGE OMAR               150000          50000          2/3
+2600    CORTEZ , JORGE OMAR               150000          50000          1/3
+2602    HERRERA  , JULIO FEDERICO         150000          50000          3/3
+2602    HERRERA  , JULIO FEDERICO         150000          50000          2/3
+2602    HERRERA  , JULIO FEDERICO         150000          50000          1/3
+2606    ITUARTE , SERGIO DANIEL           150000          50000          3/3
+2606    ITUARTE , SERGIO DANIEL           150000          50000          2/3
+2606    ITUARTE , SERGIO DANIEL           150000          50000          1/3
+2638    ORTIZ, VICTOR GERARDO             150000          50000          3/3
+2638    ORTIZ, VICTOR GERARDO             150000          50000          2/3
+2638    ORTIZ, VICTOR GERARDO             150000          50000          1/3
+2639    PALAVECINO, NATALIA EDITH         150000          50000          3/3
+2639    PALAVECINO, NATALIA EDITH         150000          50000          2/3
+2639    PALAVECINO, NATALIA EDITH         150000          50000          1/3
+2672    BREA MYRIAM MABEL                 450000          150000         1/3
+2682    ARNEDO NELIDA DEL V.              150000          50000          3/3
+2682    ARNEDO NELIDA DEL V.              150000          50000          2/3
+2682    ARNEDO NELIDA DEL V.              150000          50000          1/3
+2724    SUAREZ SUSANA DEL CARMEN          150000          50000          3/3
+2724    SUAREZ SUSANA DEL CARMEN          150000          50000          2/3
+2724    SUAREZ SUSANA DEL CARMEN          150000          50000          1/3
+2758    RAMOS DANIEL FRANCISCO            150000          50000          3/3
+2758    RAMOS DANIEL FRANCISCO            150000          50000          2/3
+2758    RAMOS DANIEL FRANCISCO            150000          50000          1/3
+2764    AGÜERO JORGE DANIEL               150000          50000          3/3
+2764    AGÜERO JORGE DANIEL               150000          50000          1/3
+2764    AGÜERO JORGE DANIEL               150000          50000          1/3
+2765    AGÜERO ROSA DEL CARMEN            150000          50000          3/3
+2765    AGÜERO ROSA DEL CARMEN            150000          50000          2/3
+2765    AGÜERO ROSA DEL CARMEN            150000          50000          1/3
+2766    AGUIRRE MARCOS EXEQUIEL           150000          50000          3/3
+2766    AGUIRRE MARCOS EXEQUIEL           150000          50000          2/3
+2766    AGUIRRE MARCOS EXEQUIEL           150000          50000          1/3
+2782    ANDRADE SANTIAGO ADOLFO           150000          50000          3/3
+2782    ANDRADE SANTIAGO ADOLFO           150000          50000          2/3
+2782    ANDRADE SANTIAGO ADOLFO           150000          50000          1/3
+2787    ARDILES CARLOS ANTONIO            150000          50000          3/3
+2787    ARDILES CARLOS ANTONIO            150000          50000          2/3
+2787    ARDILES CARLOS ANTONIO            150000          50000          1/3
+2806    BURGOS AXEL OMAR                  150000          50000          3/3
+2806    BURGOS AXEL OMAR                  150000          50000          2/3
+2806    BURGOS AXEL OMAR                  150000          50000          1/3
+2810    CARRILLO LUCAS G.                 150000          50000          3/3
+2810    CARRILLO LUCAS G.                 150000          50000          2/3
+2810    CARRILLO LUCAS G.                 150000          50000          1/3
+2822    CORTEZ GABRIEL ALEJANDRO          150000          50000          3/3
+2822    CORTEZ GABRIEL ALEJANDRO          150000          50000          2/3
+2822    CORTEZ GABRIEL ALEJANDRO          150000          50000          1/3
+2825    CRUZ JULIETA SOLEDAD              150000          50000          3/3
+2825    CRUZ JULIETA SOLEDAD              150000          50000          2/3
+2825    CRUZ JULIETA SOLEDAD              150000          50000          1/3
+2841    FERREYRA MARIA VERONICA           150000          50000          3/3
+2841    FERREYRA MARIA VERONICA           150000          50000          2/3
+2841    FERREYRA MARIA VERONICA           150000          50000          1/3
+2849    GONZALEZ DANIEL JOSE              150000          50000          3/3
+2849    GONZALEZ DANIEL JOSE              150000          50000          2/3
+2849    GONZALEZ DANIEL JOSE              150000          50000          1/3
+2861    JEREZ SANDRA PAOLA                150000          50000          3/3
+2861    JEREZ SANDRA PAOLA                150000          50000          2/3
+2861    JEREZ SANDRA PAOLA                150000          50000          1/3
+2864    LUNA YESICA                       150000          50000          3/3
+2864    LUNA YESICA                       150000          50000          2/3
+2864    LUNA YESICA                       150000          50000          1/3
+2870    MEDINA MARCOS ANTONIO             150000          50000          3/3
+2870    MEDINA MARCOS ANTONIO             150000          50000          2/3
+2870    MEDINA MARCOS ANTONIO             150000          50000          1/3
+2877    NAVARRO GABRIELA DEL CARMEN       150000          50000          3/3
+2877    NAVARRO GABRIELA DEL CARMEN       150000          50000          2/3
+2877    NAVARRO GABRIELA DEL CARMEN       150000          50000          1/3
+2900    RACEDO NESTOR ADRIAN              150000          50000          3/3
+2900    RACEDO NESTOR ADRIAN              150000          50000          2/3
+2900    RACEDO NESTOR ADRIAN              150000          50000          1/3
+2914    SERRIZUELA ROBERTO                150000          50000          3/3
+2914    SERRIZUELA ROBERTO                150000          50000          2/3
+2914    SERRIZUELA ROBERTO                150000          50000          1/3
+2927    VAZQUEZ MATIAS EXEQUIEL           150000          50000          3/3
+2927    VAZQUEZ MATIAS EXEQUIEL           150000          50000          2/3
+2927    VAZQUEZ MATIAS EXEQUIEL           150000          50000          1/3
+2963    VELIZ ARAOZ MARIA PAULA           150000          50000          3/3
+2963    VELIZ ARAOZ MARIA PAULA           300000          100000         1/3
+2976    BURGOS CARLOS EDUARDO             150000          50000          3/3
+2976    BURGOS CARLOS EDUARDO             150000          50000          2/3
+2976    BURGOS CARLOS EDUARDO             150000          50000          1/3
+2981    ROMANO PEDRO ALBERTO              150000          50000          3/3
+2981    ROMANO PEDRO ALBERTO              150000          50000          2/3
+2981    ROMANO PEDRO ALBERTO              150000          50000          1/3
+2983    OLEA RUBEN EDUARDO                150000          50000          3/3
+2983    OLEA RUBEN EDUARDO                150000          50000          2/3
+2983    OLEA RUBEN EDUARDO                150000          50000          1/3
+2985    ARAGON YONATAN                    150000          50000          3/3
+2985    ARAGON YONATAN                    150000          50000          2/3
+2985    ARAGON YONATAN                    150000          50000          1/3
+2993    GALVAN SERGIO                     150000          50000          3/3
+2993    GALVAN SERGIO                     150000          50000          2/3
+2993    GALVAN SERGIO                     150000          50000          1/3
+3306    QUINTEROS, ESTER DEL VALLE        150000          50000          3/3
+3306    QUINTEROS, ESTER DEL VALLE        150000          50000          2/3
+3306    QUINTEROS, ESTER DEL VALLE        150000          50000          1/3
+3328    IBAÑEZ, CRISTIAN ROLANDO          150000          50000          3/3
+3328    IBAÑEZ, CRISTIAN ROLANDO          150000          50000          2/3
+3328    IBAÑEZ, CRISTIAN ROLANDO          150000          50000          1/3
+3331    GALVAN, ALVARO GONZALO            150000          50000          3/3
+3331    GALVAN, ALVARO GONZALO            150000          50000          2/3
+3331    GALVAN, ALVARO GONZALO            150000          50000          1/3
+3332    OLEA, CARLOS ALBERTO              150000          50000          3/3
+3332    OLEA, CARLOS ALBERTO              150000          50000          2/3
+3332    OLEA, CARLOS ALBERTO              150000          50000          1/3
+3333    LUNA, CRISTIAN ULISES             150000          50000          3/3
+3333    LUNA, CRISTIAN ULISES             150000          50000          2/3
+3333    LUNA, CRISTIAN ULISES             150000          50000          1/3
+3351    FRIAS, ENRIQUE ALBERTO            150000          50000          3/3
+3351    FRIAS, ENRIQUE ALBERTO            150000          50000          2/3
+3351    FRIAS, ENRIQUE ALBERTO            150000          50000          1/3
+3615    PAEZ JUAN RAMON                   150000          50000          3/3
+3615    PAEZ JUAN RAMON                   150000          50000          2/3
+3615    PAEZ JUAN RAMON                   150000          50000          1/3
+3619    ROJO MIGUEL ALBERTO               150000          50000          3/3
+3619    ROJO MIGUEL ALBERTO               150000          50000          2/3
+3619    ROJO MIGUEL ALBERTO               150000          50000          1/3
+3633    ROMERO RAUL NICOLAS               150000          50000          3/3
+3633    ROMERO RAUL NICOLAS               150000          50000          2/3
+3633    ROMERO RAUL NICOLAS               150000          50000          1/3
+3641    ACOSTA LUIS MIGUEL                150000          50000          3/3
+3641    ACOSTA LUIS MIGUEL                150000          50000          2/3
+3641    ACOSTA LUIS MIGUEL                150000          50000          1/3
+3666    ABRAHAM CRISTIAN ALFR             150000          50000          3/3
+3666    ABRAHAM CRISTIAN ALFR             150000          50000          2/3
+3666    ABRAHAM CRISTIAN ALFR             150000          50000          1/3
+3676    AYALA GUSTAVO GABRIEL             150000          50000          3/3
+3676    AYALA GUSTAVO GABRIEL             150000          50000          2/3
+3676    AYALA GUSTAVO GABRIEL             150000          50000          1/3
+3690    CRUZ ENRIQUE                      150000          50000          3/3
+3690    CRUZ ENRIQUE                      150000          50000          2/3
+3690    CRUZ ENRIQUE                      150000          50000          1/3
+3703    GUITIAN LAURA                     150000          50000          3/3
+3703    GUITIAN LAURA                     150000          50000          2/3
+3703    GUITIAN LAURA                     150000          50000          1/3
+3706    HERRERA MAURICIO DANIEL           150000          50000          3/3
+3706    HERRERA MAURICIO DANIEL           150000          50000          2/3
+3706    HERRERA MAURICIO DANIEL           150000          50000          1/3
+3708    HERRERA HORACIO                   150000          50000          3/3
+3708    HERRERA HORACIO                   150000          50000          2/3
+3708    HERRERA HORACIO                   150000          50000          1/3
+3720    LESCANO CLAUDIA CECILIA           150000          50000          3/3
+3720    LESCANO CLAUDIA CECILIA           150000          50000          2/3
+3720    LESCANO CLAUDIA CECILIA           150000          50000          1/3
+3735    NUÑEZ IVANA YANINA                150000          50000          3/3
+3735    NUÑEZ IVANA YANINA                150000          50000          2/3
+3735    NUÑEZ IVANA YANINA                150000          50000          1/3
+3750    TORRES SILVIA MARCELA             150000          50000          3/3
+3750    TORRES SILVIA MARCELA             150000          50000          2/3
+3750    TORRES SILVIA MARCELA             150000          50000          1/3
+3755    ORELLANA SERGIO ADRIAN            150000          50000          3/3
+3755    ORELLANA SERGIO ADRIAN            150000          50000          2/3
+3755    ORELLANA SERGIO ADRIAN            150000          50000          1/3
+3775    VAZQUEZ VALERIA                   150000          50000          3/3
+3775    VAZQUEZ VALERIA                   150000          50000          2/3
+3775    VAZQUEZ VALERIA                   150000          50000          1/3
+3820    MEDINA SERGIO ALEJANDRO           150000          50000          3/3
+3820    MEDINA SERGIO ALEJANDRO           150000          50000          2/3
+3820    MEDINA SERGIO ALEJANDRO           150000          50000          1/3
+3824    HERRERA ROXANA M.                 150000          50000          3/3
+3824    HERRERA ROXANA M.                 150000          50000          2/3
+3824    HERRERA ROXANA M.                 150000          50000          1/3
+3828    AGÜERO TANIA                      150000          50000          3/3
+3828    AGÜERO TANIA                      150000          50000          2/3
+3828    AGÜERO TANIA                      150000          50000          1/3
+3853    NIEVA ANDREA MICAELA              150000          50000          3/3
+3853    NIEVA ANDREA MICAELA              150000          50000          2/3
+3853    NIEVA ANDREA MICAELA              150000          50000          1/3
+3864    GIMENEZ LUDMILA                   150000          50000          3/3
+3864    GIMENEZ LUDMILA                   150000          50000          2/3
+3864    GIMENEZ LUDMILA                   150000          50000          1/3
+3869    CRUZ ELBA FABIANA                 150000          50000          3/3
+3869    CRUZ ELBA FABIANA                 150000          50000          2/3
+3869    CRUZ ELBA FABIANA                 150000          50000          1/3
+3930    MORALES FRANCO HERNAN             150000          50000          3/3
+3930    MORALES FRANCO HERNAN             300000          100000         2/3
+3931    AHMED MARTIN                      150000          50000          3/3
+3931    AHMED MARTIN                      150000          50000          2/3
+3931    AHMED MARTIN                      150000          50000          1/3
+3954    BREDICE GRACIELA JUDITH           150000          50000          3/3
+3954    BREDICE GRACIELA JUDITH           150000          50000          2/3
+3954    BREDICE GRACIELA JUDITH           150000          50000          1/3
+3987    QUINTEROS ALEJANDRO DANIEL        150000          50000          3/3
+3987    QUINTEROS ALEJANDRO DANIEL        150000          50000          2/3
+3987    QUINTEROS ALEJANDRO DANIEL        150000          50000          1/3
+3996    GONZALEZ MARIA DEL MILAGRO        150000          50000          3/3
+3996    GONZALEZ MARIA DEL MILAGRO        150000          50000          2/3
+3996    GONZALEZ MARIA DEL MILAGRO        150000          50000          1/3
+4080    ACOSTA SUSANA DEL V.              150000          50000          3/3
+4080    ACOSTA SUSANA DEL V.              150000          50000          2/3
+4080    ACOSTA SUSANA DEL V.              150000          50000          1/3
+5196    AGÜERO MARIA CELESTE              150000          50000          3/3
+5196    AGÜERO MARIA CELESTE              150000          50000          2/3
+5196    AGÜERO MARIA CELESTE              150000          50000          1/3
+2172    GONZALEZ NORMA                    75000           25000          3/3
+2172    GONZALEZ NORMA                    90000           30000          3/3
+2172    GONZALEZ NORMA                    150000          50000          2/3
+2172    GONZALEZ NORMA                    150000          50000          1/3
+3664    DIAZ JORGE AMERICO                150000          50000          3/3
+3664    DIAZ JORGE AMERICO                30000           10000          3/3
+3664    DIAZ JORGE AMERICO                150000          50000          2/3
+3664    DIAZ JORGE AMERICO                150000          50000          1/3
+1848    SOSA, CLAUDIA BEATRIZ             150000          50000          3/3
+1848    SOSA, CLAUDIA BEATRIZ             150000          50000          2/3
+1848    SOSA, CLAUDIA BEATRIZ             45000           15000          1/3
+1848    SOSA, CLAUDIA BEATRIZ             150000          50000          1/3
+1589    AZAR, WALTER CARIM                150000          50000          3/3
+1589    AZAR, WALTER CARIM                150000          50000          2/3
+1589    AZAR, WALTER CARIM                150000          50000          1/3
+1589    AZAR, WALTER CARIM                75000           25000          1/3
+1682    ALBARRACIN, ROBERTO JULIO         150000          50000          3/3
+1682    ALBARRACIN, ROBERTO JULIO         150000          50000          2/3
+1682    ALBARRACIN, ROBERTO JULIO         150000          50000          1/3
+1682    ALBARRACIN, ROBERTO JULIO         75000           25000          1/3
+1716    VALDEZ, MIGUEL ANGEL              150000          50000          3/3
+1716    VALDEZ, MIGUEL ANGEL              150000          50000          2/3
+1716    VALDEZ, MIGUEL ANGEL              150000          50000          1/3
+1716    VALDEZ, MIGUEL ANGEL              75000           25000          1/3
+2011    NUÑEZ VICTOR HUGO                 150000          50000          3/3
+2011    NUÑEZ VICTOR HUGO                 150000          50000          2/3
+2011    NUÑEZ VICTOR HUGO                 150000          50000          1/3
+2011    NUÑEZ VICTOR HUGO                 75000           25000          1/3
+2067    CORONEL CRISTIAN IVAN             150000          50000          3/3
+2067    CORONEL CRISTIAN IVAN             75000           25000          3/3
+2067    CORONEL CRISTIAN IVAN             150000          50000          2/3
+2067    CORONEL CRISTIAN IVAN             150000          50000          1/3
+2360    ANDRADE , MIGUEL ENRIQUE          150000          50000          3/3
+2360    ANDRADE , MIGUEL ENRIQUE          150000          50000          2/3
+2360    ANDRADE , MIGUEL ENRIQUE          150000          50000          1/3
+2360    ANDRADE , MIGUEL ENRIQUE          75000           25000          1/3
+2698    BORDON JUAN ANTONIO               225000          75000          3/3
+2698    BORDON JUAN ANTONIO               150000          50000          3/3
+2698    BORDON JUAN ANTONIO               150000          50000          1/3
+3960    PAEZ RODRIGO MAURICIO             150000          50000          3/3
+3960    PAEZ RODRIGO MAURICIO             150000          50000          2/3
+3960    PAEZ RODRIGO MAURICIO             150000          50000          1/3
+3960    PAEZ RODRIGO MAURICIO             75000           25000          1/3
+1005    SOSA, FRANCISCO RICARDO           150000          50000          3/3
+1005    SOSA, FRANCISCO RICARDO           150000          50000          2/3
+1005    SOSA, FRANCISCO RICARDO           90000           30000          1/3
+1005    SOSA, FRANCISCO RICARDO           150000          50000          1/3
+3778    GONZALEZ TATIANA SABRINA          45000           15000          3/3
+3778    GONZALEZ TATIANA SABRINA          150000          50000          3/3
+3778    GONZALEZ TATIANA SABRINA          45000           15000          2/3
+3778    GONZALEZ TATIANA SABRINA          150000          50000          2/3
+3778    GONZALEZ TATIANA SABRINA          150000          50000          1/3
+2109    SANCHEZ CEPEDA CRISTIAN ADOLFO    150000          50000          3/3
+2109    SANCHEZ CEPEDA CRISTIAN ADOLFO    120000          40000          3/3
+2109    SANCHEZ CEPEDA CRISTIAN ADOLFO    150000          50000          2/3
+2109    SANCHEZ CEPEDA CRISTIAN ADOLFO    150000          50000          1/3
+2736    RUSSO LUIS ROBERTO                150000          50000          3/3
+2736    RUSSO LUIS ROBERTO                45000           15000          3/3
+2736    RUSSO LUIS ROBERTO                150000          50000          2/3
+2736    RUSSO LUIS ROBERTO                150000          50000          1/3
+2736    RUSSO LUIS ROBERTO                75000           25000          1/3
+1105    MEDINA LUIS DANIEL                150000          50000          3/3
+1105    MEDINA LUIS DANIEL                150000          50000          2/3
+1105    MEDINA LUIS DANIEL                150000          50000          1/3
+1105    MEDINA LUIS DANIEL                150000          50000          1/3
+1504    CHAILE, CARLOS ALBERTO            150000          50000          3/3
+1504    CHAILE, CARLOS ALBERTO            150000          50000          2/3
+1504    CHAILE, CARLOS ALBERTO            150000          50000          1/3
+1504    CHAILE, CARLOS ALBERTO            150000          50000          1/3
+1507    TORRES, DANIEL ESTEBAN            300000          100000         3/3
+1507    TORRES, DANIEL ESTEBAN            150000          50000          2/3
+1507    TORRES, DANIEL ESTEBAN            150000          50000          1/3
+1576    NADAL, MIRIAM ELIZABETH           150000          50000          3/3
+1576    NADAL, MIRIAM ELIZABETH           300000          100000         2/3
+1576    NADAL, MIRIAM ELIZABETH           150000          50000          1/3
+1624    MENA, WALTER EDUARDO              150000          50000          3/3
+1624    MENA, WALTER EDUARDO              150000          50000          2/3
+1624    MENA, WALTER EDUARDO              150000          50000          1/3
+1624    MENA, WALTER EDUARDO              150000          50000          1/3
+1652    ALE, JUAN CARLOS                  150000          50000          3/3
+1652    ALE, JUAN CARLOS                  150000          50000          1/3
+1652    ALE, JUAN CARLOS                  300000          100000         1/3
+1692    ALCARAZ, ADRIANA DEL VALLE        300000          100000         3/3
+1692    ALCARAZ, ADRIANA DEL VALLE        300000          100000         2/3
+1694    CASTILLO, MARIA JOSE              150000          50000          3/3
+1694    CASTILLO, MARIA JOSE              150000          50000          2/3
+1694    CASTILLO, MARIA JOSE              150000          50000          2/3
+1694    CASTILLO, MARIA JOSE              150000          50000          1/3
+1704    ALEJO, RICARDO DANIEL             150000          50000          3/3
+1704    ALEJO, RICARDO DANIEL             150000          50000          2/3
+1704    ALEJO, RICARDO DANIEL             150000          50000          1/3
+1704    ALEJO, RICARDO DANIEL             150000          50000          1/3
+1731    DELGADO, SIMON PEDRO              200000          100000         2/2
+1731    DELGADO, SIMON PEDRO              200000          100000         1/2
+1768    AVILA, DAMIAN MAXIMILIANO         100000          50000          2/2
+1768    AVILA, DAMIAN MAXIMILIANO         100000          50000          2/2
+1768    AVILA, DAMIAN MAXIMILIANO         100000          50000          1/2
+1768    AVILA, DAMIAN MAXIMILIANO         100000          50000          1/2
+1785    VALDEZ, JOSE ANTONIO              150000          50000          3/3
+1785    VALDEZ, JOSE ANTONIO              150000          50000          2/3
+1785    VALDEZ, JOSE ANTONIO              150000          50000          1/3
+1785    VALDEZ, JOSE ANTONIO              150000          50000          1/3
+1810    COSTILLA, MERCEDES DEL VALLE      150000          50000          3/3
+1810    COSTILLA, MERCEDES DEL VALLE      150000          50000          2/3
+1810    COSTILLA, MERCEDES DEL VALLE      300000          100000         1/3
+1822    MAMANI, MARIA ISABEL              150000          50000          3/3
+1822    MAMANI, MARIA ISABEL              150000          50000          2/3
+1822    MAMANI, MARIA ISABEL              150000          50000          1/3
+1822    MAMANI, MARIA ISABEL              150000          50000          1/3
+1826    VALDEZ, RAMON DANTE               150000          50000          3/3
+1826    VALDEZ, RAMON DANTE               150000          50000          2/3
+1826    VALDEZ, RAMON DANTE               150000          50000          2/3
+1826    VALDEZ, RAMON DANTE               150000          50000          1/3
+1829    TERAN, CLAUDIA IVONNE             150000          50000          3/3
+1829    TERAN, CLAUDIA IVONNE             150000          50000          2/3
+1829    TERAN, CLAUDIA IVONNE             150000          50000          2/3
+1829    TERAN, CLAUDIA IVONNE             150000          50000          1/3
+1836    LAZARTI, CRISTIAN ABEL            150000          50000          3/3
+1836    LAZARTI, CRISTIAN ABEL            150000          50000          2/3
+1836    LAZARTI, CRISTIAN ABEL            150000          50000          2/3
+1836    LAZARTI, CRISTIAN ABEL            150000          50000          1/3
+2084    BARRIONUEVO MIRTA PATRICIA        150000          50000          3/3
+2084    BARRIONUEVO MIRTA PATRICIA        150000          50000          2/3
+2084    BARRIONUEVO MIRTA PATRICIA        150000          50000          1/3
+2084    BARRIONUEVO MIRTA PATRICIA        150000          50000          1/3
+2135    SALAZAR CLAUDIA DANIELA           150000          50000          3/3
+2135    SALAZAR CLAUDIA DANIELA           150000          50000          2/3
+2135    SALAZAR CLAUDIA DANIELA           150000          50000          1/3
+2135    SALAZAR CLAUDIA DANIELA           150000          50000          1/3
+2139    TORRES MARIA ALEJANDRA            150000          50000          3/3
+2139    TORRES MARIA ALEJANDRA            150000          50000          3/3
+2139    TORRES MARIA ALEJANDRA            150000          50000          2/3
+2139    TORRES MARIA ALEJANDRA            150000          50000          1/3
+2149    LOBO YOHANA NATALIA               150000          50000          3/3
+2149    LOBO YOHANA NATALIA               150000          50000          3/3
+2149    LOBO YOHANA NATALIA               150000          50000          2/3
+2149    LOBO YOHANA NATALIA               150000          50000          1/3
+2193    COSTILLA CARLOS MAXIMILIANO       150000          50000          3/3
+2193    COSTILLA CARLOS MAXIMILIANO       150000          50000          2/3
+2193    COSTILLA CARLOS MAXIMILIANO       300000          100000         1/3
+2215    QUINTEROS BRAIAN                  150000          50000          3/3
+2215    QUINTEROS BRAIAN                  150000          50000          2/3
+2215    QUINTEROS BRAIAN                  150000          50000          1/3
+2215    QUINTEROS BRAIAN                  150000          50000          1/3
+2227    HERRERA DEOLINDA DEL CARMEN       150000          50000          3/3
+2227    HERRERA DEOLINDA DEL CARMEN       150000          50000          3/3
+2227    HERRERA DEOLINDA DEL CARMEN       150000          50000          2/3
+2227    HERRERA DEOLINDA DEL CARMEN       150000          50000          1/3
+2323    ALBORNOZ , ANA CARINA             150000          50000          3/3
+2323    ALBORNOZ , ANA CARINA             150000          50000          2/3
+2323    ALBORNOZ , ANA CARINA             150000          50000          2/3
+2323    ALBORNOZ , ANA CARINA             150000          50000          1/3
+2391    CRUZ , NATALIA ELIZABETH          150000          50000          3/3
+2391    CRUZ , NATALIA ELIZABETH          150000          50000          2/3
+2391    CRUZ , NATALIA ELIZABETH          150000          50000          2/3
+2391    CRUZ , NATALIA ELIZABETH          150000          50000          1/3
+2400    GOMEZ , MARCELO JAVIER            150000          50000          3/3
+2400    GOMEZ , MARCELO JAVIER            150000          50000          2/3
+2400    GOMEZ , MARCELO JAVIER            150000          50000          1/3
+2400    GOMEZ , MARCELO JAVIER            150000          50000          1/3
+2415    LIZARRAGA , JHONATAN CESAR        150000          50000          3/3
+2415    LIZARRAGA , JHONATAN CESAR        150000          50000          2/3
+2415    LIZARRAGA , JHONATAN CESAR        300000          100000         1/3
+2428    NALLEN , SANDRA ANALIA            150000          50000          3/3
+2428    NALLEN , SANDRA ANALIA            150000          50000          3/3
+2428    NALLEN , SANDRA ANALIA            150000          50000          2/3
+2428    NALLEN , SANDRA ANALIA            150000          50000          1/3
+2431    NORRY , CRISTIAN NELSON           150000          50000          3/3
+2431    NORRY , CRISTIAN NELSON           150000          50000          2/3
+2431    NORRY , CRISTIAN NELSON           150000          50000          2/3
+2431    NORRY , CRISTIAN NELSON           150000          50000          1/3
+2447    RAMIREZ , MARTA DELINA            150000          50000          3/3
+2447    RAMIREZ , MARTA DELINA            150000          50000          2/3
+2447    RAMIREZ , MARTA DELINA            150000          50000          2/3
+2447    RAMIREZ , MARTA DELINA            150000          50000          1/3
+2478    BERMUDEZ , MARCELO ROBERTO        150000          50000          3/3
+2478    BERMUDEZ , MARCELO ROBERTO        150000          50000          2/3
+2478    BERMUDEZ , MARCELO ROBERTO        150000          50000          2/3
+2478    BERMUDEZ , MARCELO ROBERTO        150000          50000          1/3
+2533    LEZANA , CRISTIAN HUMBERTO        150000          50000          3/3
+2533    LEZANA , CRISTIAN HUMBERTO        300000          100000         2/3
+2533    LEZANA , CRISTIAN HUMBERTO        150000          50000          1/3
+2537    MEDINA , RODRIGO OMAR             300000          100000         3/3
+2537    MEDINA , RODRIGO OMAR             300000          100000         1/3
+2549    PALOMA , MARIA ESTEFANIA          150000          50000          3/3
+2549    PALOMA , MARIA ESTEFANIA          150000          50000          2/3
+2549    PALOMA , MARIA ESTEFANIA          150000          50000          2/3
+2549    PALOMA , MARIA ESTEFANIA          150000          50000          1/3
+2704    JESUS JORGE ESTEBAN               150000          50000          3/3
+2704    JESUS JORGE ESTEBAN               150000          50000          2/3
+2704    JESUS JORGE ESTEBAN               150000          50000          1/3
+2704    JESUS JORGE ESTEBAN               150000          50000          1/3
+2752    BRITO BLANCA BEATRIZ              150000          50000          3/3
+2752    BRITO BLANCA BEATRIZ              150000          50000          2/3
+2752    BRITO BLANCA BEATRIZ              150000          50000          1/3
+2752    BRITO BLANCA BEATRIZ              150000          50000          1/3
+2786    ARAOZ FRANCO EMANUEL              150000          50000          3/3
+2786    ARAOZ FRANCO EMANUEL              150000          50000          2/3
+2786    ARAOZ FRANCO EMANUEL              150000          50000          2/3
+2786    ARAOZ FRANCO EMANUEL              150000          50000          1/3
+2840    ESCOBAR NANCY VALERIA             150000          50000          3/3
+2840    ESCOBAR NANCY VALERIA             150000          50000          2/3
+2840    ESCOBAR NANCY VALERIA             150000          50000          2/3
+2840    ESCOBAR NANCY VALERIA             150000          50000          1/3
+2847    GOMEZ JOSE MAURICIO               150000          50000          3/3
+2847    GOMEZ JOSE MAURICIO               150000          50000          2/3
+2847    GOMEZ JOSE MAURICIO               150000          50000          1/3
+2847    GOMEZ JOSE MAURICIO               150000          50000          1/3
+2855    HERRERA FABIANA GISELLE           150000          50000          3/3
+2855    HERRERA FABIANA GISELLE           150000          50000          2/3
+2855    HERRERA FABIANA GISELLE           150000          50000          2/3
+2855    HERRERA FABIANA GISELLE           150000          50000          1/3
+2922    TORRES RODRIGO FABIAN             150000          50000          3/3
+2922    TORRES RODRIGO FABIAN             150000          50000          2/3
+2922    TORRES RODRIGO FABIAN             150000          50000          1/3
+2922    TORRES RODRIGO FABIAN             150000          50000          1/3
+2954    SANTILLAN LUIS EDUARDO            150000          50000          3/3
+2954    SANTILLAN LUIS EDUARDO            150000          50000          2/3
+2954    SANTILLAN LUIS EDUARDO            150000          50000          1/3
+2954    SANTILLAN LUIS EDUARDO            150000          50000          1/3
+2961    VILLA CARLOS DANTE                150000          50000          3/3
+2961    VILLA CARLOS DANTE                150000          50000          2/3
+2961    VILLA CARLOS DANTE                150000          50000          1/3
+2961    VILLA CARLOS DANTE                150000          50000          1/3
+2965    JUAREZ ROQUE GABRIEL              150000          50000          3/3
+2965    JUAREZ ROQUE GABRIEL              150000          50000          2/3
+2965    JUAREZ ROQUE GABRIEL              150000          50000          1/3
+2965    JUAREZ ROQUE GABRIEL              150000          50000          1/3
+2980    PONCE CESAR FERNANDO              150000          50000          3/3
+2980    PONCE CESAR FERNANDO              150000          50000          2/3
+2980    PONCE CESAR FERNANDO              150000          50000          1/3
+2980    PONCE CESAR FERNANDO              150000          50000          1/3
+2982    MEDINA JOSE DANTE                 150000          50000          3/3
+2982    MEDINA JOSE DANTE                 150000          50000          2/3
+2982    MEDINA JOSE DANTE                 150000          50000          1/3
+2982    MEDINA JOSE DANTE                 150000          50000          1/3
+2997    HERRERA ANDREA ALEJANDRA          150000          50000          3/3
+2997    HERRERA ANDREA ALEJANDRA          300000          100000         2/3
+2997    HERRERA ANDREA ALEJANDRA          150000          50000          1/3
+3316    LOPEZ RODRIGUEZ, RODRIGO E.       150000          50000          3/3
+3316    LOPEZ RODRIGUEZ, RODRIGO E.       150000          50000          2/3
+3316    LOPEZ RODRIGUEZ, RODRIGO E.       150000          50000          2/3
+3316    LOPEZ RODRIGUEZ, RODRIGO E.       150000          50000          1/3
+3330    SAMUL, EDGARDO MARCELO            150000          50000          3/3
+3330    SAMUL, EDGARDO MARCELO            150000          50000          2/3
+3330    SAMUL, EDGARDO MARCELO            150000          50000          1/3
+3330    SAMUL, EDGARDO MARCELO            150000          50000          1/3
+3609    DECIMA MILENA NAHIR               150000          50000          3/3
+3609    DECIMA MILENA NAHIR               150000          50000          2/3
+3609    DECIMA MILENA NAHIR               150000          50000          1/3
+3609    DECIMA MILENA NAHIR               150000          50000          1/3
+3613    ORTIZ MIGUEL OMAR                 150000          50000          3/3
+3613    ORTIZ MIGUEL OMAR                 150000          50000          2/3
+3613    ORTIZ MIGUEL OMAR                 150000          50000          1/3
+3613    ORTIZ MIGUEL OMAR                 150000          50000          1/3
+3614    PAEZ JOSEFA DEL CARMEN            150000          50000          3/3
+3614    PAEZ JOSEFA DEL CARMEN            150000          50000          3/3
+3614    PAEZ JOSEFA DEL CARMEN            150000          50000          2/3
+3614    PAEZ JOSEFA DEL CARMEN            150000          50000          1/3
+3682    BURGOS SEBASTIAN GABRIEL          150000          50000          3/3
+3682    BURGOS SEBASTIAN GABRIEL          150000          50000          2/3
+3682    BURGOS SEBASTIAN GABRIEL          150000          50000          1/3
+3682    BURGOS SEBASTIAN GABRIEL          150000          50000          1/3
+3689    CHAILE MATIAS DANIEL              150000          50000          3/3
+3689    CHAILE MATIAS DANIEL              150000          50000          2/3
+3689    CHAILE MATIAS DANIEL              150000          50000          1/3
+3689    CHAILE MATIAS DANIEL              150000          50000          1/3
+3952    DIAZ ADRIANA BEATRIZ              150000          50000          3/3
+3952    DIAZ ADRIANA BEATRIZ              150000          50000          2/3
+3952    DIAZ ADRIANA BEATRIZ              150000          50000          2/3
+3952    DIAZ ADRIANA BEATRIZ              150000          50000          1/3
+3959    SALAZAR PEDRO MIGUEL              150000          50000          3/3
+3959    SALAZAR PEDRO MIGUEL              150000          50000          2/3
+3959    SALAZAR PEDRO MIGUEL              150000          50000          1/3
+3959    SALAZAR PEDRO MIGUEL              150000          50000          1/3
+2381    BRITO , LUIS SEBASTIAN            150000          50000          3/3
+2381    BRITO , LUIS SEBASTIAN            30000           10000          3/3
+2381    BRITO , LUIS SEBASTIAN            300000          100000         2/3
+2381    BRITO , LUIS SEBASTIAN            150000          50000          1/3
+2785    ARAGON MARIO                      150000          50000          3/3
+2785    ARAGON MARIO                      45000           15000          2/3
+2785    ARAGON MARIO                      150000          50000          2/3
+2785    ARAGON MARIO                      150000          50000          1/3
+2785    ARAGON MARIO                      150000          50000          1/3
+1192    WIERNA, JOSE LUIS                 150000          50000          3/3
+1192    WIERNA, JOSE LUIS                 150000          50000          2/3
+1192    WIERNA, JOSE LUIS                 150000          50000          1/3
+1192    WIERNA, JOSE LUIS                 150000          50000          1/3
+1192    WIERNA, JOSE LUIS                 75000           25000          1/3
+1270    YSSE, OSCAR OMAR                  225000          75000          3/3
+1270    YSSE, OSCAR OMAR                  150000          50000          2/3
+1270    YSSE, OSCAR OMAR                  300000          100000         1/3
+2036    AGUIRRE MIRTA PAOLA               150000          50000          3/3
+2036    AGUIRRE MIRTA PAOLA               300000          100000         3/3
+2036    AGUIRRE MIRTA PAOLA               150000          50000          2/3
+2036    AGUIRRE MIRTA PAOLA               75000           25000          1/3
+2203    SALINAS ANGEL ARIEL               150000          50000          3/3
+2203    SALINAS ANGEL ARIEL               75000           25000          3/3
+2203    SALINAS ANGEL ARIEL               150000          50000          2/3
+2203    SALINAS ANGEL ARIEL               300000          100000         1/3
+4036    MENDOZA ENZO                      150000          50000          3/3
+4036    MENDOZA ENZO                      75000           25000          3/3
+4036    MENDOZA ENZO                      300000          100000         2/3
+4036    MENDOZA ENZO                      150000          50000          1/3
+3692    DIAZ HECTOR MARCELO               52500           17500          3/3
+3692    DIAZ HECTOR MARCELO               75000           25000          3/3
+3692    DIAZ HECTOR MARCELO               150000          50000          2/3
+3692    DIAZ HECTOR MARCELO               150000          50000          2/3
+3692    DIAZ HECTOR MARCELO               150000          50000          1/3
+3692    DIAZ HECTOR MARCELO               150000          50000          1/3
+1083    ORTIZ, CESAR MANUEL               45000           15000          3/3
+1083    ORTIZ, CESAR MANUEL               150000          50000          3/3
+1083    ORTIZ, CESAR MANUEL               90000           30000          3/3
+1083    ORTIZ, CESAR MANUEL               150000          50000          2/3
+1083    ORTIZ, CESAR MANUEL               150000          50000          2/3
+1083    ORTIZ, CESAR MANUEL               150000          50000          1/3
+1449    MEDINA, MIGUEL ANGEL              150000          50000          3/3
+1449    MEDINA, MIGUEL ANGEL              150000          50000          2/3
+1449    MEDINA, MIGUEL ANGEL              150000          50000          2/3
+1449    MEDINA, MIGUEL ANGEL              150000          50000          1/3
+1449    MEDINA, MIGUEL ANGEL              150000          50000          1/3
+1518    ARMAS, ARNALDO JORGE ANTONI       150000          50000          3/3
+1518    ARMAS, ARNALDO JORGE ANTONI       150000          50000          2/3
+1518    ARMAS, ARNALDO JORGE ANTONI       150000          50000          2/3
+1518    ARMAS, ARNALDO JORGE ANTONI       150000          50000          1/3
+1518    ARMAS, ARNALDO JORGE ANTONI       150000          50000          1/3
+1679    PONCE, RAMON ALBERTO              150000          50000          3/3
+1679    PONCE, RAMON ALBERTO              150000          50000          2/3
+1679    PONCE, RAMON ALBERTO              150000          50000          2/3
+1679    PONCE, RAMON ALBERTO              150000          50000          1/3
+1679    PONCE, RAMON ALBERTO              150000          50000          1/3
+1702    BULACIO, CARLOS ALBERTO           150000          50000          3/3
+1702    BULACIO, CARLOS ALBERTO           150000          50000          2/3
+1702    BULACIO, CARLOS ALBERTO           150000          50000          2/3
+1702    BULACIO, CARLOS ALBERTO           150000          50000          1/3
+1702    BULACIO, CARLOS ALBERTO           150000          50000          1/3
+2318    ABREGU, JOSE LUIS                 150000          50000          3/3
+2318    ABREGU, JOSE LUIS                 300000          100000         2/3
+2318    ABREGU, JOSE LUIS                 150000          50000          1/3
+2318    ABREGU, JOSE LUIS                 150000          50000          1/3
+2392    DECIMA , VICTOR EXEQUIEL          150000          50000          3/3
+2392    DECIMA , VICTOR EXEQUIEL          150000          50000          2/3
+2392    DECIMA , VICTOR EXEQUIEL          150000          50000          2/3
+2392    DECIMA , VICTOR EXEQUIEL          150000          50000          1/3
+2392    DECIMA , VICTOR EXEQUIEL          150000          50000          1/3
+2516    ELIAS , RUTH ALEJANDRA LILIA      150000          50000          3/3
+2516    ELIAS , RUTH ALEJANDRA LILIA      150000          50000          3/3
+2516    ELIAS , RUTH ALEJANDRA LILIA      150000          50000          2/3
+2516    ELIAS , RUTH ALEJANDRA LILIA      150000          50000          1/3
+2516    ELIAS , RUTH ALEJANDRA LILIA      150000          50000          1/3
+2535    MEDINA , CARLOS ENRIQUE           150000          50000          3/3
+2535    MEDINA , CARLOS ENRIQUE           150000          50000          2/3
+2535    MEDINA , CARLOS ENRIQUE           150000          50000          2/3
+2535    MEDINA , CARLOS ENRIQUE           150000          50000          1/3
+2535    MEDINA , CARLOS ENRIQUE           150000          50000          1/3
+2582    PAZ , GUILLERMO EZEQUIEL          150000          50000          3/3
+2582    PAZ , GUILLERMO EZEQUIEL          150000          50000          2/3
+2582    PAZ , GUILLERMO EZEQUIEL          150000          50000          2/3
+2582    PAZ , GUILLERMO EZEQUIEL          150000          50000          1/3
+2582    PAZ , GUILLERMO EZEQUIEL          150000          50000          1/3
+2603    HERRERA  , MARIA CLAUDIA          150000          50000          3/3
+2603    HERRERA  , MARIA CLAUDIA          150000          50000          2/3
+2603    HERRERA  , MARIA CLAUDIA          150000          50000          2/3
+2603    HERRERA  , MARIA CLAUDIA          150000          50000          1/3
+2603    HERRERA  , MARIA CLAUDIA          150000          50000          1/3
+2623    MEDINA , LUIS GABRIEL             150000          50000          3/3
+2623    MEDINA , LUIS GABRIEL             150000          50000          2/3
+2623    MEDINA , LUIS GABRIEL             150000          50000          2/3
+2623    MEDINA , LUIS GABRIEL             300000          100000         1/3
+2775    ALE LEONARDO RAUL                 300000          100000         3/3
+2775    ALE LEONARDO RAUL                 150000          50000          2/3
+2775    ALE LEONARDO RAUL                 150000          50000          2/3
+2775    ALE LEONARDO RAUL                 150000          50000          1/3
+2808    BUSTAMANTE JULIO CESAR            150000          50000          3/3
+2808    BUSTAMANTE JULIO CESAR            150000          50000          2/3
+2808    BUSTAMANTE JULIO CESAR            150000          50000          2/3
+2808    BUSTAMANTE JULIO CESAR            150000          50000          1/3
+2808    BUSTAMANTE JULIO CESAR            150000          50000          1/3
+2820    CORONEL ROQUE EDUARDO             150000          50000          3/3
+2820    CORONEL ROQUE EDUARDO             150000          50000          2/3
+2820    CORONEL ROQUE EDUARDO             150000          50000          2/3
+2820    CORONEL ROQUE EDUARDO             150000          50000          1/3
+2820    CORONEL ROQUE EDUARDO             150000          50000          1/3
+2885    OLMOS LUIS ERNESTO                150000          50000          3/3
+2885    OLMOS LUIS ERNESTO                150000          50000          3/3
+2885    OLMOS LUIS ERNESTO                150000          50000          2/3
+2885    OLMOS LUIS ERNESTO                150000          50000          1/3
+2885    OLMOS LUIS ERNESTO                150000          50000          1/3
+2898    RACEDO ENRIQUE ABEL (H)           150000          50000          3/3
+2898    RACEDO ENRIQUE ABEL (H)           150000          50000          2/3
+2898    RACEDO ENRIQUE ABEL (H)           150000          50000          2/3
+2898    RACEDO ENRIQUE ABEL (H)           150000          50000          1/3
+2898    RACEDO ENRIQUE ABEL (H)           150000          50000          1/3
+2908    ROMANO YESSICA LORENA             150000          50000          3/3
+2908    ROMANO YESSICA LORENA             150000          50000          2/3
+2908    ROMANO YESSICA LORENA             150000          50000          2/3
+2908    ROMANO YESSICA LORENA             150000          50000          1/3
+2908    ROMANO YESSICA LORENA             150000          50000          1/3
+3751    VALDEZ FRANCO ALEXIS              150000          50000          3/3
+3751    VALDEZ FRANCO ALEXIS              150000          50000          2/3
+3751    VALDEZ FRANCO ALEXIS              150000          50000          2/3
+3751    VALDEZ FRANCO ALEXIS              150000          50000          1/3
+3751    VALDEZ FRANCO ALEXIS              150000          50000          1/3
+3804    VELIZ MARCELO                     150000          50000          3/3
+3804    VELIZ MARCELO                     150000          50000          3/3
+3804    VELIZ MARCELO                     150000          50000          2/3
+3804    VELIZ MARCELO                     150000          50000          1/3
+3804    VELIZ MARCELO                     150000          50000          1/3
+2444    QUINTEROS , RICARDO GABRIEL       150000          50000          3/3
+2444    QUINTEROS , RICARDO GABRIEL       150000          50000          2/3
+2444    QUINTEROS , RICARDO GABRIEL       150000          50000          2/3
+2444    QUINTEROS , RICARDO GABRIEL       150000          50000          1/3
+2444    QUINTEROS , RICARDO GABRIEL       150000          50000          1/3
+2444    QUINTEROS , RICARDO GABRIEL       45000           15000          1/3
+2683    BARRIENTOS FRANCISCO              150000          50000          3/3
+2683    BARRIENTOS FRANCISCO              45000           15000          3/3
+2683    BARRIENTOS FRANCISCO              45000           15000          3/3
+2683    BARRIENTOS FRANCISCO              60000           20000          3/3
+2683    BARRIENTOS FRANCISCO              150000          50000          2/3
+2683    BARRIENTOS FRANCISCO              45000           15000          1/3
+2683    BARRIENTOS FRANCISCO              150000          50000          1/3
+2683    BARRIENTOS FRANCISCO              150000          50000          1/3
+1728    BAZAN, VANNESA ELIZABETH          150000          50000          3/3
+1728    BAZAN, VANNESA ELIZABETH          150000          50000          2/3
+1728    BAZAN, VANNESA ELIZABETH          150000          50000          2/3
+1728    BAZAN, VANNESA ELIZABETH          75000           25000          1/3
+1728    BAZAN, VANNESA ELIZABETH          150000          50000          1/3
+1728    BAZAN, VANNESA ELIZABETH          150000          50000          1/3
+1741    KERMES, ALBERTO ADRIAN            150000          50000          3/3
+1741    KERMES, ALBERTO ADRIAN            75000           25000          3/3
+1741    KERMES, ALBERTO ADRIAN            150000          50000          2/3
+1741    KERMES, ALBERTO ADRIAN            150000          50000          2/3
+1741    KERMES, ALBERTO ADRIAN            150000          50000          1/3
+1741    KERMES, ALBERTO ADRIAN            150000          50000          1/3
+2261    CRUZ LILIANA ANTONIA              225000          75000          3/3
+2261    CRUZ LILIANA ANTONIA              300000          100000         1/3
+2261    CRUZ LILIANA ANTONIA              300000          100000         1/3
+2418    MEDINA , ANIBAL RAFAEL            150000          50000          3/3
+2418    MEDINA , ANIBAL RAFAEL            45000           15000          2/3
+2418    MEDINA , ANIBAL RAFAEL            300000          100000         2/3
+2418    MEDINA , ANIBAL RAFAEL            150000          50000          1/3
+2418    MEDINA , ANIBAL RAFAEL            150000          50000          1/3
+2418    MEDINA , ANIBAL RAFAEL            45000           15000          1/3
+2919    SOSA RUTH MERCEDES                150000          50000          3/3
+2919    SOSA RUTH MERCEDES                75000           25000          3/3
+2919    SOSA RUTH MERCEDES                60000           20000          2/3
+2919    SOSA RUTH MERCEDES                150000          50000          2/3
+2919    SOSA RUTH MERCEDES                150000          50000          2/3
+2919    SOSA RUTH MERCEDES                150000          50000          1/3
+2919    SOSA RUTH MERCEDES                150000          50000          1/3
+1224    GUANUCO, JUAN ENRIQUE             150000          50000          2/3
+1224    GUANUCO, JUAN ENRIQUE             150000          50000          1/3
+1224    GUANUCO, JUAN ENRIQUE             600000          200000         1/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          3/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          2/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          2/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          2/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          1/3
+1668    OLEA, PEDRO ANTONIO               150000          50000          1/3
+1695    SANCHEZ, VANESA EVELIN            450000          150000         3/3
+1695    SANCHEZ, VANESA EVELIN            450000          150000         2/3
+2377    BARRIONUEVO , MARIA EUGENIA       150000          50000          3/3
+2377    BARRIONUEVO , MARIA EUGENIA       300000          100000         2/3
+2377    BARRIONUEVO , MARIA EUGENIA       150000          50000          2/3
+2377    BARRIONUEVO , MARIA EUGENIA       300000          100000         1/3
+2531    LAZARTI , ESTEBAN JESUS           150000          50000          3/3
+2531    LAZARTI , ESTEBAN JESUS           150000          50000          2/3
+2531    LAZARTI , ESTEBAN JESUS           450000          150000         2/3
+2531    LAZARTI , ESTEBAN JESUS           150000          50000          1/3
+2647    HERRERA, MARIA EUGENIA            300000          100000         3/3
+2647    HERRERA, MARIA EUGENIA            300000          100000         2/3
+2647    HERRERA, MARIA EUGENIA            300000          100000         1/3
+3878    RUBIO ALFREDO                     300000          100000         3/3
+3878    RUBIO ALFREDO                     150000          50000          2/3
+3878    RUBIO ALFREDO                     150000          50000          2/3
+3878    RUBIO ALFREDO                     300000          100000         1/3
+1385    RAMIREZ, JOSE GERVASIO            300000          150000         2/2
+1385    RAMIREZ, JOSE GERVASIO            1200000         200000         1/6
+4066    YAPURA NATALIA                    150000          50000          3/3
+4066    YAPURA NATALIA                    300000          100000         3/3
+4066    YAPURA NATALIA                    150000          50000          2/3
+4066    YAPURA NATALIA                    300000          100000         1/3
+4066    YAPURA NATALIA                    150000          50000          1/3
+3691    DECIMA KARINA CLAUDIA             225000          75000          3/3
+3691    DECIMA KARINA CLAUDIA             150000          50000          3/3
+3691    DECIMA KARINA CLAUDIA             300000          100000         2/3
+3691    DECIMA KARINA CLAUDIA             150000          50000          2/3
+3691    DECIMA KARINA CLAUDIA             150000          50000          1/3
+3691    DECIMA KARINA CLAUDIA             150000          50000          1/3
+2530    LAZARTE , FRANCO MATIAS           300000          100000         3/3
+2530    LAZARTE , FRANCO MATIAS           300000          100000         2/3
+2530    LAZARTE , FRANCO MATIAS           150000          50000          2/3
+2530    LAZARTE , FRANCO MATIAS           300000          100000         1/3
+2530    LAZARTE , FRANCO MATIAS           150000          50000          1/3
+2147    BURGOS ROMINA                     300000          100000         3/3
+2147    BURGOS ROMINA                     150000          50000          3/3
+2147    BURGOS ROMINA                     150000          50000          2/3
+2147    BURGOS ROMINA                     300000          100000         2/3
+2147    BURGOS ROMINA                     300000          100000         1/3
+2147    BURGOS ROMINA                     150000          50000          1/3
+1612    MORILLO, JUAN GABINO              300000          100000         2/3
+1612    MORILLO, JUAN GABINO              300000          100000         2/3
+2856    HERRERA MANUEL LORENZO            150000          50000          3/3
+2856    HERRERA MANUEL LORENZO            150000          50000          2/3
+2856    HERRERA MANUEL LORENZO            150000          50000          2/3
+2856    HERRERA MANUEL LORENZO            150000          50000          1/3
+2856    HERRERA MANUEL LORENZO            150000          50000          1/3
+2856    HERRERA MANUEL LORENZO            150000          50000          1/3

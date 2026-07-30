@@ -320,7 +320,7 @@ class PrestadorController extends Controller
         $prestador = $request->user()->prestador;
 
         $query = $prestador->transacciones()
-            ->with(['socio:id,nombre,apellido,legajo', 'cuotas', 'auditLogs' => function($q) {
+            ->with(['socio:id,nombre,apellido,legajo', 'cuotas.periodo', 'auditLogs' => function($q) {
                 $q->where('accion', 'edicion_transaccion')->orderBy('created_at', 'asc');
             }, 'editadaPor:id,name']);
 

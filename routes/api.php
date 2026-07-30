@@ -78,6 +78,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/periodos', [AdminController::class, 'crearPeriodo']);
 
         // Préstamos (Financiera)
+        Route::get('/prestamos/reporte', [AdminController::class, 'reporteFinanciera']);
+        Route::post('/prestamos/cuotas/cobrar-masivo', [AdminController::class, 'cobrarCuotasMasivoFinanciera']);
         Route::get('/prestamos', [AdminController::class, 'indexPrestamos']);
         Route::post('/prestamos', [AdminController::class, 'storePrestamo']);
         Route::post('/prestamos/cuotas/{id}/toggle', [AdminController::class, 'pagarCuotaPrestamo']);

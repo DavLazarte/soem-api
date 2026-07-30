@@ -676,26 +676,107 @@ class AdminController extends Controller
             'socio:id,nombre,apellido,legajo',
             'cuotasPrestamo.periodo:id,nombre',
             'aprobador:id,name',
-        ]);
+        ])->join('socios', 'prestamos.socio_id', '=', 'socios.id')
+          ->select('prestamos.*');
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->whereHas('socio', function ($q) use ($search) {
-                $q->where('nombre', 'like', "%{$search}%")
-                  ->orWhere('apellido', 'like', "%{$search}%")
-                  ->orWhere('legajo', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('socios.nombre', 'like', "%{$search}%")
+                  ->orWhere('socios.apellido', 'like', "%{$search}%")
+                  ->orWhere('socios.legajo', 'like', "%{$search}%");
             });
         }
 
         if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
+            $query->where('prestamos.estado', $request->estado);
         }
 
-        $prestamos = $query->orderByDesc('created_at')->paginate(15);
+        // Orden: vigente > finalizado > cancelado, luego por legajo numéricamente
+        $query->orderByRaw("FIELD(prestamos.estado, 'vigente', 'finalizado', 'cancelado')")
+              ->orderByRaw('CAST(socios.legajo AS UNSIGNED) ASC');
+
+        $prestamos = $query->paginate(15);
 
         return response()->json([
             'success' => true,
             'data'    => $prestamos,
+        ]);
+    }
+
+    public function reporteFinanciera(Request $request)
+    {
+        $request->validate([
+            'periodo_id' => 'required|integer|exists:periodos,id'
+        ]);
+
+        $periodoId = $request->periodo_id;
+
+        // Buscamos socios que tengan cuotas NO anuladas en este periodo
+        $socios = Socio::whereHas('prestamos.cuotasPrestamo', function ($q) use ($periodoId) {
+            $q->where('periodo_id', $periodoId)
+              ->where('estado', '!=', 'anulada');
+        })
+        ->with(['prestamos' => function ($q) use ($periodoId) {
+            $q->whereHas('cuotasPrestamo', function ($q2) use ($periodoId) {
+                $q2->where('periodo_id', $periodoId)
+                   ->where('estado', '!=', 'anulada');
+            })->with(['cuotasPrestamo' => function ($q3) use ($periodoId) {
+                $q3->where('periodo_id', $periodoId)
+                   ->where('estado', '!=', 'anulada');
+            }]);
+        }])
+        ->orderByRaw('CAST(legajo AS UNSIGNED) ASC')
+        ->get();
+
+        $reporte = $socios->map(function ($socio) {
+            $totalCuotas = 0;
+            $detalles = [];
+
+            foreach ($socio->prestamos as $prestamo) {
+                foreach ($prestamo->cuotasPrestamo as $cuota) {
+                    $totalCuotas += $cuota->monto;
+                    $detalles[] = "Cuota {$cuota->nro_cuota}/{$prestamo->cantidad_cuotas} ($" . number_format($cuota->monto, 2, ',', '.') . ")";
+                }
+            }
+
+            return [
+                'legajo' => $socio->legajo,
+                'nombre_completo' => $socio->apellido . ', ' . $socio->nombre,
+                'total_a_descontar' => $totalCuotas,
+                'detalle' => implode(' | ', $detalles)
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'data'    => $reporte,
+        ]);
+    }
+
+    public function cobrarCuotasMasivoFinanciera(Request $request)
+    {
+        $request->validate([
+            'periodo_id' => 'required|integer|exists:periodos,id'
+        ]);
+
+        $periodoId = $request->periodo_id;
+
+        $cuotas = CuotaPrestamo::where('periodo_id', $periodoId)
+            ->where('estado', 'pendiente')
+            ->get();
+
+        foreach ($cuotas as $cuota) {
+            $cuota->update([
+                'estado' => 'pagada',
+                'pagada_en' => now()
+            ]);
+            $cuota->prestamo->actualizarEstado();
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Se marcaron como pagadas ' . $cuotas->count() . ' cuotas.'
         ]);
     }
 
@@ -704,7 +785,7 @@ class AdminController extends Controller
         $request->validate([
             'socio_id'        => 'required|integer|exists:socios,id',
             'monto_total'     => 'required|numeric|min:1',
-            'cantidad_cuotas' => 'required|integer|in:1,2,3',
+            'cantidad_cuotas' => 'required|integer|in:1,2,3,4,5,6',
             'observaciones'   => 'nullable|string|max:1000',
         ]);
 
