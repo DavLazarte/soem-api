@@ -809,13 +809,6 @@ class AdminController extends Controller
             $anio = $periodoActual->anio;
 
             for ($i = 1; $i <= $request->cantidad_cuotas; $i++) {
-                // Avanzar al siguiente mes para cada cuota
-                $mes++;
-                if ($mes > 12) {
-                    $mes = 1;
-                    $anio++;
-                }
-
                 $periodo = Periodo::firstOrCreate(
                     ['mes' => $mes, 'anio' => $anio],
                     [
@@ -831,6 +824,13 @@ class AdminController extends Controller
                     'estado'      => 'pendiente',
                     'periodo_id'  => $periodo->id,
                 ]);
+
+                // Avanzar al siguiente mes para la siguiente cuota
+                $mes++;
+                if ($mes > 12) {
+                    $mes = 1;
+                    $anio++;
+                }
             }
 
             return $prestamo;
