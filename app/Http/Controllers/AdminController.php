@@ -86,8 +86,12 @@ class AdminController extends Controller
         }
 
         if ($request->boolean('unpaginated')) {
-            // Para acreditaciones: solo socios activos
-            $socios = $query->where('estado', 'activo')->orderBy('apellido')->get();
+            // Para acreditaciones: solo socios activos y cuyo usuario vinculado esté activo
+            $socios = $query->where('estado', 'activo')
+                            ->whereHas('user', function($q) {
+                                $q->where('estado', 'activo');
+                            })
+                            ->orderBy('apellido')->get();
         } else {
             $socios = $query->orderBy('apellido')->paginate(15);
         }
@@ -164,7 +168,7 @@ class AdminController extends Controller
             'apellido'            => 'sometimes|string|max:255',
             'legajo'              => "sometimes|string|unique:socios,legajo,{$id}",
             'celular'             => 'nullable|string|max:50',
-            'estado'              => 'sometimes|in:activo,inactivo',
+            'estado'              => 'sometimes|in:activo,inactivo,suspendido',
             'saldo_disponible'    => 'sometimes|numeric',
             'deposito_automatico' => 'sometimes|boolean',
         ]);
