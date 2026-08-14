@@ -516,6 +516,30 @@ class AdminController extends Controller
         ]);
     }
 
+    public function historialRevisionMesAnterior(Request $request)
+    {
+        $startOfLastMonth = now()->subMonth()->startOfMonth();
+        $endOfLastMonth = now()->subMonth()->endOfMonth();
+
+        $socios = DB::table('socios')
+            ->leftJoin('acreditaciones', function ($join) use ($startOfLastMonth, $endOfLastMonth) {
+                $join->on('socios.id', '=', 'acreditaciones.socio_id')
+                     ->whereBetween('acreditaciones.created_at', [$startOfLastMonth, $endOfLastMonth]);
+            })
+            ->where('socios.estado', 'activo')
+            ->where('socios.deposito_automatico', false)
+            ->select('socios.legajo', 'socios.nombre', 'socios.apellido', DB::raw('COALESCE(SUM(acreditaciones.monto), 0) as monto_total'))
+            ->groupBy('socios.id', 'socios.legajo', 'socios.nombre', 'socios.apellido')
+            ->orderByRaw('COALESCE(SUM(acreditaciones.monto), 0) DESC')
+            ->orderBy('socios.apellido')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data'    => $socios,
+        ]);
+    }
+
     public function cuotas(Request $request)
     {
         $query = \App\Models\Cuota::with([

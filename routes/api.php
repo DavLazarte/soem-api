@@ -67,6 +67,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/prestadores/{id}/reset-password', [AdminController::class, 'resetPasswordPrestador']);
 
         // Acreditaciones
+        Route::get('/acreditaciones/revision-mes-anterior', [AdminController::class, 'historialRevisionMesAnterior']);
         Route::post('/acreditaciones/masiva', [AdminController::class, 'acreditacionMasiva']);
         Route::get('/acreditaciones', [AdminController::class, 'acreditaciones']);
         Route::get('/transacciones', [AdminController::class, 'transacciones']);
