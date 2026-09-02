@@ -815,12 +815,22 @@ class AdminController extends Controller
             'monto_total'     => 'required|numeric|min:1',
             'cantidad_cuotas' => 'required|integer|in:1,2,3,4,5,6',
             'observaciones'   => 'nullable|string|max:1000',
+            'periodo_inicio_id' => 'nullable|integer|exists:periodos,id',
         ]);
 
         $montoCuota = round($request->monto_total / $request->cantidad_cuotas, 2);
-        $periodoActual = Periodo::actual();
 
-        $prestamo = DB::transaction(function () use ($request, $montoCuota, $periodoActual) {
+        // Si el admin elige un período de inicio, lo usamos; si no, tomamos el actual
+        if ($request->filled('periodo_inicio_id')) {
+            $periodoInicio = Periodo::findOrFail($request->periodo_inicio_id);
+        } else {
+            $periodoInicio = Periodo::actual();
+        }
+
+        $mes  = $periodoInicio->mes;
+        $anio = $periodoInicio->anio;
+
+        $prestamo = DB::transaction(function () use ($request, $montoCuota, $mes, $anio) {
             $prestamo = Prestamo::create([
                 'socio_id'        => $request->socio_id,
                 'monto_total'     => $request->monto_total,
@@ -832,10 +842,7 @@ class AdminController extends Controller
                 'observaciones'   => $request->observaciones,
             ]);
 
-            // Generar cuotas asignadas a periodos consecutivos
-            $mes = $periodoActual->mes;
-            $anio = $periodoActual->anio;
-
+            // Generar cuotas asignadas a periodos consecutivos desde el período elegido
             for ($i = 1; $i <= $request->cantidad_cuotas; $i++) {
                 $periodo = Periodo::firstOrCreate(
                     ['mes' => $mes, 'anio' => $anio],
