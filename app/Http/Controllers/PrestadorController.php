@@ -124,6 +124,7 @@ class PrestadorController extends Controller
                 'saldo_disponible'  => $socio->saldo_disponible,
                 'estado'            => $socio->estado,
                 'cuotas_pendientes' => $cuotasPendientes,
+                'bloqueo_24h'       => $socio->estadoTopePostDeposito($prestador->id),
             ],
         ]);
     }
@@ -144,6 +145,13 @@ class PrestadorController extends Controller
 
         $socio = Socio::findOrFail($request->socio_id);
 
+        if ($socio->estado !== 'activo') {
+            return response()->json([
+                'success' => false,
+                'message' => 'El socio no se encuentra activo para realizar compras.',
+            ], 422);
+        }
+
         // For installments, check balance against first cuota only (unless deferred)
         if ($request->es_cuotas) {
             $montoPrimeraCuota = round($request->monto_total / $request->cantidad_cuotas, 2);
@@ -160,11 +168,39 @@ class PrestadorController extends Controller
         }
 
         $prestador = $request->user()->prestador;
+
+        // Validar tope de $100.000 dentro de las 24 hs posteriores al depósito
+        if ($montoAVerificar > 0) {
+            $topeInfo = $socio->estadoTopePostDeposito($prestador->id);
+            if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin']) {
+                if ($topeInfo['inhabilitado']) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => "Socio inhabilitado en este local: ya alcanzaste el tope de descuento de $100.000 para este socio dentro de las 24 hs posteriores al depósito. Disponible nuevamente el {$topeInfo['hasta_texto']} hs.",
+                    ], 422);
+                }
+                if (($topeInfo['consumido'] + $montoAVerificar) > $topeInfo['tope']) {
+                    $dispFmt = number_format($topeInfo['disponible_local'], 0, ',', '.');
+                    $consFmt = number_format($topeInfo['consumido'], 0, ',', '.');
+                    return response()->json([
+                        'success' => false,
+                        'message' => "Ya alcanzaste el tope de descuento de $100.000 para este socio en las 24 hs post-depósito (ya le cobraste \${$consFmt}, máximo restante hoy: \${$dispFmt}).",
+                    ], 422);
+                }
+            }
+        }
+
         $periodo   = Periodo::actual();
 
-        $transaccion = DB::transaction(function () use ($request, $socio, $prestador, $periodo) {
+        $transaccion = DB::transaction(function () use ($request, $socio, $prestador, $periodo, $montoAVerificar) {
+            $socioLocked = Socio::where('id', $socio->id)->lockForUpdate()->firstOrFail();
+
+            if (!$socioLocked->tieneSaldoDisponible($montoAVerificar)) {
+                abort(422, 'El socio no tiene saldo suficiente.');
+            }
+
             $transaccion = Transaccion::create([
-                'socio_id'     => $socio->id,
+                'socio_id'     => $socioLocked->id,
                 'prestador_id' => $prestador->id,
                 'periodo_id'   => $periodo->id,
                 'tipo'         => 'compra',
@@ -186,7 +222,7 @@ class PrestadorController extends Controller
                         ? $request->monto_total - ($montoCuota * ($cantidadCuotas - 1))
                         : $montoCuota;
 
-                    $fechaCuota = now()->addMonths($mesInicio + $i - 1);
+                    $fechaCuota = now()->addMonthsNoOverflow($mesInicio + $i - 1);
                     $periodoCuota = Periodo::firstOrCreate(
                         ['mes' => $fechaCuota->month, 'anio' => $fechaCuota->year],
                         ['nombre' => ucfirst($fechaCuota->translatedFormat('F Y')), 'estado' => 'abierto']
@@ -204,10 +240,10 @@ class PrestadorController extends Controller
 
                 // Only deduct first cuota from saldo if not deferred
                 if (!$request->cobro_diferido) {
-                    $socio->decrement('saldo_disponible', $montoCuota);
+                    $socioLocked->decrement('saldo_disponible', $montoCuota);
                 }
             } else {
-                $socio->decrement('saldo_disponible', $request->monto_total);
+                $socioLocked->decrement('saldo_disponible', $request->monto_total);
             }
 
             return $transaccion;
@@ -239,6 +275,13 @@ class PrestadorController extends Controller
             ], 422);
         }
 
+        if ($transaccion->es_cuotas) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se pueden editar ventas en cuotas. Si hubo un error, anulá la venta y volvela a cargar.',
+            ], 422);
+        }
+
         $request->validate([
             'monto_total'    => 'required|numeric|min:0.01',
             'motivo_edicion' => 'required|string|max:1000',
@@ -261,6 +304,17 @@ class PrestadorController extends Controller
                 'success' => false,
                 'message' => 'El socio no tiene saldo suficiente para el ajuste.',
             ], 422);
+        }
+
+        // Validar tope de $100.000 dentro de las 24 hs posteriores al depósito si aumenta el monto
+        if ($diferencia > 0) {
+            $topeInfo = $socio->estadoTopePostDeposito($prestador->id);
+            if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin'] && ($topeInfo['consumido'] + $diferencia) > $topeInfo['tope']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'El ajuste supera el tope de $100.000 para este socio dentro de las 24 hs posteriores al depósito.',
+                ], 422);
+            }
         }
 
         DB::transaction(function () use ($transaccion, $socio, $montoAnterior, $montoNuevo, $diferencia, $fechaAnterior, $fechaNueva, $cambioFecha) {
@@ -449,7 +503,7 @@ class PrestadorController extends Controller
             ]);
 
             for ($i = 1; $i <= $request->cantidad_cuotas; $i++) {
-                $fechaCuota   = now()->addMonths($i - 1);
+                $fechaCuota   = now()->addMonthsNoOverflow($i - 1);
                 $periodoCuota = Periodo::firstOrCreate(
                     ['mes' => $fechaCuota->month, 'anio' => $fechaCuota->year],
                     ['nombre' => ucfirst($fechaCuota->translatedFormat('F Y')), 'estado' => 'abierto']
@@ -571,9 +625,17 @@ class PrestadorController extends Controller
 
         $cobradas = 0;
         $fallidas = 0;
+        $bloqueadasTope = 0;
 
         foreach ($cuotas as $cuota) {
             $socio = $cuota->transaccion->socio;
+
+            $topeInfo = $socio->estadoTopePostDeposito($prestador->id);
+            if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin'] && ($topeInfo['consumido'] + $cuota->monto) > $topeInfo['tope']) {
+                $fallidas++;
+                $bloqueadasTope++;
+                continue;
+            }
 
             if ($socio->tieneSaldoDisponible($cuota->monto)) {
                 DB::transaction(function () use ($cuota, $socio) {
@@ -589,12 +651,15 @@ class PrestadorController extends Controller
             }
         }
 
+        $msgExtra = $bloqueadasTope > 0 ? " ($bloqueadasTope bloqueadas por tope de $100.000 en 24 hs post-depósito)" : "";
+
         return response()->json([
             'success' => true,
-            'message' => "Proceso finalizado. $cobradas cobradas exitosamente. $fallidas fallaron por falta de saldo.",
+            'message' => "Proceso finalizado. $cobradas cobradas exitosamente. $fallidas no pudieron cobrarse{$msgExtra}.",
             'data'    => [
                 'cobradas' => $cobradas,
                 'fallidas' => $fallidas,
+                'bloqueadas_tope' => $bloqueadasTope,
             ],
         ]);
     }
@@ -652,9 +717,24 @@ class PrestadorController extends Controller
             ], 422);
         }
 
+        $topeInfo = $socio->estadoTopePostDeposito($prestador->id);
+        if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin'] && ($topeInfo['consumido'] + $cuota->monto) > $topeInfo['tope']) {
+            return response()->json([
+                'success' => false,
+                'message' => "Socio inhabilitado temporalmente: supera el tope de $100.000 dentro de las 24 hs posteriores al depósito (disponible nuevamente el {$topeInfo['hasta_texto']} hs).",
+            ], 422);
+        }
+
         DB::transaction(function () use ($cuota, $socio) {
-            $socio->decrement('saldo_disponible', $cuota->monto);
-            $cuota->update([
+            $socioLocked = Socio::where('id', $socio->id)->lockForUpdate()->firstOrFail();
+            $cuotaLocked = Cuota::where('id', $cuota->id)->where('estado', 'pendiente')->lockForUpdate()->firstOrFail();
+
+            if (!$socioLocked->tieneSaldoDisponible($cuotaLocked->monto)) {
+                abort(422, 'El socio no tiene saldo suficiente para abonar la cuota.');
+            }
+
+            $socioLocked->decrement('saldo_disponible', $cuotaLocked->monto);
+            $cuotaLocked->update([
                 'estado'     => 'cobrada',
                 'cobrada_en' => now(),
             ]);
@@ -704,7 +784,10 @@ class PrestadorController extends Controller
                 'accion'          => 'anular_cuota',
                 'modelo'          => 'Cuota',
                 'modelo_id'       => $cuota->id,
-                'valores_antes'   => ['estado' => 'cobrada'],
+                'valores_antes'   => [
+                    'estado'     => 'cobrada',
+                    'cobrada_en' => $cuota->cobrada_en ? \Carbon\Carbon::parse($cuota->cobrada_en)->toIso8601String() : null,
+                ],
                 'valores_despues' => [
                     'estado'           => $nuevoEstado,
                     'motivo_anulacion' => $motivo,

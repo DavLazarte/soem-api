@@ -61,6 +61,9 @@ class Socio extends Model
         return $this->saldo_disponible >= $monto;
     }
 
+    const TOPE_POST_DEPOSITO = 100000;
+    const HORAS_POST_DEPOSITO = 24;
+
     public function cuotasPendientes()
     {
         return $this->transacciones()
@@ -68,5 +71,185 @@ class Socio extends Model
             ->whereHas('cuotas', fn($q) => $q->where('estado', 'pendiente'))
             ->with(['cuotas' => fn($q) => $q->where('estado', 'pendiente'), 'prestador'])
             ->get();
+    }
+
+    /**
+     * Evalúa el tope de $100.000 por local dentro de las 24 hs posteriores a la última acreditación.
+     */
+    public function estadoTopePostDeposito(int $prestadorId): array
+    {
+        $tope = (float) self::TOPE_POST_DEPOSITO;
+        $ultimaAcreditacion = $this->acreditaciones()
+            ->where('estado', 'acreditado')
+            ->orderByDesc('created_at')
+            ->first();
+
+        if (!$ultimaAcreditacion) {
+            return [
+                'en_ventana'       => false,
+                'liberado_admin'   => false,
+                'inhabilitado'     => false,
+                'consumido'        => 0,
+                'tope'             => $tope,
+                'disponible_local' => $tope,
+                'hasta'            => null,
+                'hasta_texto'      => null,
+            ];
+        }
+
+        $desde = $ultimaAcreditacion->created_at;
+        $hasta = $desde->copy()->addHours(self::HORAS_POST_DEPOSITO);
+
+        if ($hasta->isPast()) {
+            return [
+                'en_ventana'       => false,
+                'liberado_admin'   => false,
+                'inhabilitado'     => false,
+                'consumido'        => 0,
+                'tope'             => $tope,
+                'disponible_local' => $tope,
+                'hasta'            => $hasta->toIso8601String(),
+                'hasta_texto'      => $hasta->format('d/m H:i'),
+            ];
+        }
+
+        $liberado = AuditLog::where('accion', 'liberar_tope_24h')
+            ->where('modelo', 'Socio')
+            ->where('modelo_id', $this->id)
+            ->where('created_at', '>=', $desde)
+            ->exists();
+
+        $ventasDirectas = $this->transacciones()
+            ->where('prestador_id', $prestadorId)
+            ->where('estado', 'confirmada')
+            ->where('es_cuotas', false)
+            ->where('created_at', '>=', $desde)
+            ->where('created_at', '<=', $hasta)
+            ->sum('monto_total');
+
+        $cuotasCobradas = Cuota::where('estado', 'cobrada')
+            ->where('cobrada_en', '>=', $desde)
+            ->where('cobrada_en', '<=', $hasta)
+            ->whereHas('transaccion', function ($q) use ($prestadorId) {
+                $q->where('socio_id', $this->id)
+                  ->where('prestador_id', $prestadorId)
+                  ->where('estado', 'confirmada');
+            })
+            ->sum('monto');
+
+        $consumido = round((float) $ventasDirectas + (float) $cuotasCobradas, 2);
+        $disponible = max(0, round($tope - $consumido, 2));
+        $inhabilitado = !$liberado && ($consumido >= $tope);
+
+        return [
+            'en_ventana'       => true,
+            'liberado_admin'   => $liberado,
+            'inhabilitado'     => $inhabilitado,
+            'consumido'        => $consumido,
+            'tope'             => $tope,
+            'disponible_local' => $liberado ? (float) $this->saldo_disponible : $disponible,
+            'desde'            => $desde->toIso8601String(),
+            'hasta'            => $hasta->toIso8601String(),
+            'hasta_texto'      => $hasta->format('d/m H:i'),
+        ];
+    }
+
+    /**
+     * Devuelve los locales que alcanzaron el tope de $100.000 en las 24 hs posteriores al último depósito.
+     */
+    public function avisosTopePostDeposito(): array
+    {
+        $tope = (float) self::TOPE_POST_DEPOSITO;
+        $ultimaAcreditacion = $this->acreditaciones()
+            ->where('estado', 'acreditado')
+            ->orderByDesc('created_at')
+            ->first();
+
+        if (!$ultimaAcreditacion) {
+            return [];
+        }
+
+        $desde = $ultimaAcreditacion->created_at;
+        $hasta = $desde->copy()->addHours(self::HORAS_POST_DEPOSITO);
+        $enVentana = $hasta->isFuture();
+
+        $liberado = AuditLog::where('accion', 'liberar_tope_24h')
+            ->where('modelo', 'Socio')
+            ->where('modelo_id', $this->id)
+            ->where('created_at', '>=', $desde)
+            ->exists();
+
+        $porPrestador = [];
+
+        // Ventas directas en las 24hs post-depósito
+        $txs = $this->transacciones()
+            ->where('estado', 'confirmada')
+            ->where('es_cuotas', false)
+            ->where('created_at', '>=', $desde)
+            ->where('created_at', '<=', $hasta)
+            ->with('prestador:id,nombre')
+            ->get();
+
+        foreach ($txs as $t) {
+            $pid = $t->prestador_id;
+            if (!isset($porPrestador[$pid])) {
+                $porPrestador[$pid] = [
+                    'prestador_id'     => $pid,
+                    'prestador_nombre' => $t->prestador->nombre ?? 'Negocio',
+                    'monto'            => 0,
+                    'ultima_fecha'     => $t->created_at,
+                ];
+            }
+            $porPrestador[$pid]['monto'] += (float) $t->monto_total;
+            if ($t->created_at > $porPrestador[$pid]['ultima_fecha']) {
+                $porPrestador[$pid]['ultima_fecha'] = $t->created_at;
+            }
+        }
+
+        // Cuotas cobradas en las 24hs post-depósito
+        $cuotas = Cuota::where('estado', 'cobrada')
+            ->where('cobrada_en', '>=', $desde)
+            ->where('cobrada_en', '<=', $hasta)
+            ->whereHas('transaccion', function ($q) {
+                $q->where('socio_id', $this->id)
+                  ->where('estado', 'confirmada');
+            })
+            ->with('transaccion.prestador:id,nombre')
+            ->get();
+
+        foreach ($cuotas as $c) {
+            $pid = $c->transaccion->prestador_id;
+            $fechaCobro = \Carbon\Carbon::parse($c->cobrada_en);
+            if (!isset($porPrestador[$pid])) {
+                $porPrestador[$pid] = [
+                    'prestador_id'     => $pid,
+                    'prestador_nombre' => $c->transaccion->prestador->nombre ?? 'Negocio',
+                    'monto'            => 0,
+                    'ultima_fecha'     => $fechaCobro,
+                ];
+            }
+            $porPrestador[$pid]['monto'] += (float) $c->monto;
+            if ($fechaCobro > $porPrestador[$pid]['ultima_fecha']) {
+                $porPrestador[$pid]['ultima_fecha'] = $fechaCobro;
+            }
+        }
+
+        $avisos = [];
+        foreach ($porPrestador as $item) {
+            if ($item['monto'] >= $tope) {
+                $avisos[] = [
+                    'prestador_id'     => $item['prestador_id'],
+                    'prestador_nombre' => $item['prestador_nombre'],
+                    'monto'            => round($item['monto'], 2),
+                    'fecha'            => $item['ultima_fecha']->toIso8601String(),
+                    'hasta'            => $hasta->toIso8601String(),
+                    'hasta_texto'      => $hasta->format('d/m H:i'),
+                    'bloqueado_activo' => $enVentana && !$liberado,
+                    'liberado_admin'   => $liberado,
+                ];
+            }
+        }
+
+        return $avisos;
     }
 }

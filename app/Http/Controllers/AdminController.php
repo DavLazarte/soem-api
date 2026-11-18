@@ -94,6 +94,10 @@ class AdminController extends Controller
                             ->orderBy('apellido')->get();
         } else {
             $socios = $query->orderBy('apellido')->paginate(15);
+            $socios->getCollection()->transform(function ($socio) {
+                $socio->setAttribute('avisos_tope_24h', $socio->avisosTopePostDeposito());
+                return $socio;
+            });
         }
 
         return response()->json([
@@ -222,6 +226,23 @@ class AdminController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Contraseña restaurada al legajo ({$socio->legajo}).",
+        ]);
+    }
+
+    public function liberarTopeSocio($id)
+    {
+        $socio = Socio::findOrFail($id);
+
+        AuditLog::registrar(
+            'liberar_tope_24h',
+            $socio,
+            [],
+            ['liberado_en' => now()->toIso8601String()]
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => "Socio {$socio->nombreCompleto()} habilitado para superar el tope de 24 hs post-depósito.",
         ]);
     }
 
@@ -668,7 +689,7 @@ class AdminController extends Controller
         $periodo = Periodo::updateOrCreate(
             ['mes' => $request->mes, 'anio' => $request->anio],
             [
-                'nombre' => $request->nombre ?? now()->setMonth($request->mes)->setYear($request->anio)->translatedFormat('F Y'),
+                'nombre' => $request->nombre ?? ucfirst(\Carbon\Carbon::create($request->anio, $request->mes, 1)->translatedFormat('F Y')),
                 'estado' => $request->estado ?? 'abierto',
             ]
         );
@@ -847,7 +868,7 @@ class AdminController extends Controller
                 $periodo = Periodo::firstOrCreate(
                     ['mes' => $mes, 'anio' => $anio],
                     [
-                        'nombre' => now()->setMonth($mes)->setYear($anio)->translatedFormat('F Y'),
+                        'nombre' => ucfirst(\Carbon\Carbon::create($anio, $mes, 1)->translatedFormat('F Y')),
                         'estado' => 'abierto',
                     ]
                 );

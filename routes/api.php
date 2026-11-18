@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/socios/{id}', [AdminController::class, 'updateSocio']);
         Route::delete('/socios/{id}', [AdminController::class, 'destroySocio']);
         Route::post('/socios/{id}/reset-password', [AdminController::class, 'resetPasswordSocio']);
+        Route::post('/socios/{id}/liberar-tope', [AdminController::class, 'liberarTopeSocio']);
 
         // Cambiar contraseña propia
         Route::put('/password', [AdminController::class, 'updateOwnPassword']);

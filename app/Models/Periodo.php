@@ -29,7 +29,7 @@ class Periodo extends Model
         return static::firstOrCreate(
             ['mes' => now()->month, 'anio' => now()->year],
             [
-                'nombre' => now()->translatedFormat('F Y'),
+                'nombre' => ucfirst(now()->translatedFormat('F Y')),
                 'estado' => 'abierto',
             ]
         );

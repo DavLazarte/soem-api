@@ -41,6 +41,7 @@ class SocioController extends Controller
                 'movimientos'       => $movimientos->take(10),
                 'cuotas_pendientes' => $cuotasPendientes,
                 'prestamos_vigentes'=> $prestamosVigentes,
+                'avisos_tope_24h'   => $socio->avisosTopePostDeposito(),
             ],
         ]);
     }
@@ -231,6 +232,21 @@ class SocioController extends Controller
                 'signo'  => '-',
                 'estado' => 'pagada',
                 'fecha'  => ($cp->pagada_en ? \Carbon\Carbon::parse($cp->pagada_en) : $cp->updated_at)->toIso8601String(),
+            ]);
+        }
+
+        // ── Avisos de tope $100.000 post-depósito (24 hs) ──
+        foreach ($socio->avisosTopePostDeposito() as $aviso) {
+            $montoFmt = number_format($aviso['monto'], 0, ',', '.');
+            $movs->push([
+                'id'      => 'tope24_' . $aviso['prestador_id'] . '_' . $aviso['fecha'],
+                'tipo'    => 'aviso_tope',
+                'titulo'  => "{$aviso['prestador_nombre']} descontó \${$montoFmt} de una venta vieja",
+                'monto'   => $aviso['monto'],
+                'signo'   => '-',
+                'estado'  => $aviso['bloqueado_activo'] ? 'Tope 24hs activo' : 'Aviso 24hs',
+                'fecha'   => $aviso['fecha'],
+                'detalle' => "Durante las próximas 24 hs (hasta el {$aviso['hasta_texto']} hs) no podés comprar ahí. Esto lo hacemos para evitar que se descuente todo el depósito como pasó en meses anteriores.",
             ]);
         }
 
