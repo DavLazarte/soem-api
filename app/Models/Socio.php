@@ -113,6 +113,21 @@ class Socio extends Model
             ];
         }
 
+        // Horario comercial permitido (08:00 a 22:00 hs): no se restringe por tope
+        $horaActual = (int) now()->format('H');
+        if ($horaActual >= 8 && $horaActual < 22) {
+            return [
+                'en_ventana'       => false,
+                'liberado_admin'   => false,
+                'inhabilitado'     => false,
+                'consumido'        => 0,
+                'tope'             => $tope,
+                'disponible_local' => (float) $this->saldo_disponible,
+                'hasta'            => $hasta->toIso8601String(),
+                'hasta_texto'      => $hasta->format('d/m H:i'),
+            ];
+        }
+
         $liberado = AuditLog::where('accion', 'liberar_tope_24h')
             ->where('modelo', 'Socio')
             ->where('modelo_id', $this->id)
@@ -171,6 +186,13 @@ class Socio extends Model
 
         $desde = $ultimaAcreditacion->created_at;
         $hasta = $desde->copy()->addHours(self::HORAS_POST_DEPOSITO);
+
+        // Si ya pasaron las 24 hs o estamos en horario comercial (08:00 a 22:00), no mostrar avisos de bloqueo
+        $horaActual = (int) now()->format('H');
+        if ($hasta->isPast() || ($horaActual >= 8 && $horaActual < 22)) {
+            return [];
+        }
+
         $enVentana = $hasta->isFuture();
 
         $liberado = AuditLog::where('accion', 'liberar_tope_24h')
@@ -181,12 +203,13 @@ class Socio extends Model
 
         $porPrestador = [];
 
-        // Ventas directas en las 24hs post-depósito
+        // Ventas directas en las 24hs post-depósito (SOLO las realizadas fuera de horario comercial: 22:00 a 08:00)
         $txs = $this->transacciones()
             ->where('estado', 'confirmada')
             ->where('es_cuotas', false)
             ->where('created_at', '>=', $desde)
             ->where('created_at', '<=', $hasta)
+            ->whereRaw('(HOUR(created_at) < 8 OR HOUR(created_at) >= 22)')
             ->with('prestador:id,nombre')
             ->get();
 
@@ -206,10 +229,11 @@ class Socio extends Model
             }
         }
 
-        // Cuotas cobradas en las 24hs post-depósito
+        // Cuotas cobradas en las 24hs post-depósito (SOLO las cobradas fuera de horario comercial: 22:00 a 08:00)
         $cuotas = Cuota::where('estado', 'cobrada')
             ->where('cobrada_en', '>=', $desde)
             ->where('cobrada_en', '<=', $hasta)
+            ->whereRaw('(HOUR(cobrada_en) < 8 OR HOUR(cobrada_en) >= 22)')
             ->whereHas('transaccion', function ($q) {
                 $q->where('socio_id', $this->id)
                   ->where('estado', 'confirmada');
