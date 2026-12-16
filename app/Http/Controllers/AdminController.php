@@ -472,13 +472,56 @@ class AdminController extends Controller
 
     public function acreditaciones(Request $request)
     {
-        $acreditaciones = Acreditacion::with(['socio:id,nombre,apellido,legajo', 'periodo:id,nombre'])
-            ->orderByDesc('created_at')
-            ->paginate(15);
+        $query = Acreditacion::with([
+            'socio:id,nombre,apellido,legajo,deposito_automatico',
+            'periodo:id,nombre',
+            'acreditadoPor:id,name',
+        ]);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('socio', function ($q) use ($search) {
+                $q->where('nombre', 'like', "%{$search}%")
+                  ->orWhere('apellido', 'like', "%{$search}%")
+                  ->orWhere('legajo', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('periodo_id')) {
+            $query->where('periodo_id', $request->periodo_id);
+        }
+
+        if ($request->filled('mes')) {
+            $query->whereMonth('created_at', (int) $request->mes);
+        }
+
+        if ($request->filled('anio')) {
+            $query->whereYear('created_at', (int) $request->anio);
+        }
+
+        if ($request->filled('deposito')) {
+            if ($request->deposito === 'automatico') {
+                $query->whereHas('socio', fn($q) => $q->where('deposito_automatico', true));
+            } elseif ($request->deposito === 'revision') {
+                $query->whereHas('socio', fn($q) => $q->where('deposito_automatico', false));
+            }
+        }
+
+        if ($request->filled('fecha_desde')) {
+            $query->whereDate('created_at', '>=', $request->fecha_desde);
+        }
+
+        if ($request->filled('fecha_hasta')) {
+            $query->whereDate('created_at', '<=', $request->fecha_hasta);
+        }
+
+        $totalMonto = (clone $query)->sum('monto');
+        $acreditaciones = $query->orderByDesc('created_at')->paginate(25);
 
         return response()->json([
-            'success' => true,
-            'data'    => $acreditaciones,
+            'success'     => true,
+            'data'        => $acreditaciones,
+            'total_monto' => round((float) $totalMonto, 2),
         ]);
     }
 
@@ -539,25 +582,76 @@ class AdminController extends Controller
 
     public function historialRevisionMesAnterior(Request $request)
     {
-        $startOfLastMonth = now()->subMonth()->startOfMonth();
-        $endOfLastMonth = now()->subMonth()->endOfMonth();
+        // Último período general que tuvo acreditaciones
+        $ultimoPeriodo = Periodo::whereHas('acreditaciones', fn($q) => $q->where('estado', 'acreditado'))
+            ->orderByDesc('anio')
+            ->orderByDesc('mes')
+            ->first();
 
-        $socios = DB::table('socios')
-            ->leftJoin('acreditaciones', function ($join) use ($startOfLastMonth, $endOfLastMonth) {
-                $join->on('socios.id', '=', 'acreditaciones.socio_id')
-                     ->whereBetween('acreditaciones.created_at', [$startOfLastMonth, $endOfLastMonth]);
-            })
-            ->where('socios.estado', 'activo')
-            ->where('socios.deposito_automatico', false)
-            ->select('socios.legajo', 'socios.nombre', 'socios.apellido', DB::raw('COALESCE(SUM(acreditaciones.monto), 0) as monto_total'))
-            ->groupBy('socios.id', 'socios.legajo', 'socios.nombre', 'socios.apellido')
-            ->orderByRaw('COALESCE(SUM(acreditaciones.monto), 0) DESC')
-            ->orderBy('socios.apellido')
-            ->get();
+        $socios = Socio::where('estado', 'activo')
+            ->where('deposito_automatico', false)
+            ->whereHas('user', fn($q) => $q->where('estado', 'activo'))
+            ->orderBy('apellido')
+            ->get(['id', 'legajo', 'nombre', 'apellido', 'saldo_disponible']);
+
+        $socioIds = $socios->pluck('id');
+
+        // En una sola query, sumar acreditaciones por (socio_id, periodo_id) ordenadas del período más reciente al más viejo
+        $resumenPorSocio = DB::table('acreditaciones')
+            ->join('periodos', 'periodos.id', '=', 'acreditaciones.periodo_id')
+            ->whereIn('acreditaciones.socio_id', $socioIds)
+            ->where('acreditaciones.estado', 'acreditado')
+            ->select(
+                'acreditaciones.socio_id',
+                'acreditaciones.periodo_id',
+                'periodos.nombre as periodo_nombre',
+                'periodos.anio',
+                'periodos.mes',
+                DB::raw('SUM(acreditaciones.monto) as monto_total'),
+                DB::raw('MAX(acreditaciones.created_at) as ultima_fecha')
+            )
+            ->groupBy('acreditaciones.socio_id', 'acreditaciones.periodo_id', 'periodos.nombre', 'periodos.anio', 'periodos.mes')
+            ->orderByDesc('periodos.anio')
+            ->orderByDesc('periodos.mes')
+            ->orderByDesc('ultima_fecha')
+            ->get()
+            ->groupBy('socio_id');
+
+        $resultado = $socios->map(function ($socio) use ($resumenPorSocio, $ultimoPeriodo) {
+            $ultimoRegistro = $resumenPorSocio->get($socio->id)?->first();
+            $esUltimoPeriodo = $ultimoRegistro && $ultimoPeriodo
+                ? ((int) $ultimoRegistro->periodo_id === (int) $ultimoPeriodo->id)
+                : false;
+
+            return [
+                'socio_id'          => $socio->id,
+                'legajo'            => $socio->legajo,
+                'nombre'            => $socio->nombre,
+                'apellido'          => $socio->apellido,
+                'saldo_disponible'  => (float) $socio->saldo_disponible,
+                'monto_total'       => $ultimoRegistro ? round((float) $ultimoRegistro->monto_total, 2) : 0,
+                'periodo_id'        => $ultimoRegistro ? (int) $ultimoRegistro->periodo_id : null,
+                'periodo_nombre'    => $ultimoRegistro ? $ultimoRegistro->periodo_nombre : null,
+                'ultima_fecha'      => $ultimoRegistro ? $ultimoRegistro->ultima_fecha : null,
+                'es_ultimo_periodo' => $esUltimoPeriodo,
+            ];
+        })->sort(function ($a, $b) {
+            // 1) Primero los del último período general, 2) luego períodos anteriores con depósito, 3) sin depósitos
+            $rankA = $a['es_ultimo_periodo'] ? 0 : ($a['monto_total'] > 0 ? 1 : 2);
+            $rankB = $b['es_ultimo_periodo'] ? 0 : ($b['monto_total'] > 0 ? 1 : 2);
+            if ($rankA !== $rankB) return $rankA <=> $rankB;
+
+            // Dentro del mismo bloque: mayor monto primero, luego apellido
+            if ($a['monto_total'] != $b['monto_total']) {
+                return $b['monto_total'] <=> $a['monto_total'];
+            }
+            return strcmp($a['apellido'], $b['apellido']);
+        })->values();
 
         return response()->json([
-            'success' => true,
-            'data'    => $socios,
+            'success'               => true,
+            'data'                  => $resultado,
+            'ultimo_periodo_nombre' => $ultimoPeriodo?->nombre,
         ]);
     }
 

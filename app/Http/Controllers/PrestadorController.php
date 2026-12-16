@@ -693,10 +693,14 @@ class PrestadorController extends Controller
     }
 
     /**
-     * Charge a specific pending cuota.
+     * Charge a specific pending cuota (full or partial payment).
      */
     public function cobrarCuota(Request $request, $id)
     {
+        $request->validate([
+            'monto' => 'nullable|numeric|min:0.01',
+        ]);
+
         $prestador = $request->user()->prestador;
 
         $cuota = Cuota::where('id', $id)
@@ -708,42 +712,115 @@ class PrestadorController extends Controller
             ->with('transaccion.socio')
             ->firstOrFail();
 
-        $socio = $cuota->transaccion->socio;
+        $montoOriginal = round((float) $cuota->monto, 2);
+        $montoACobrar  = $request->filled('monto')
+            ? round((float) $request->monto, 2)
+            : $montoOriginal;
 
-        if (!$socio->tieneSaldoDisponible($cuota->monto)) {
+        if ($montoACobrar > $montoOriginal) {
             return response()->json([
                 'success' => false,
-                'message' => 'El socio no tiene saldo suficiente para abonar la cuota.',
+                'message' => 'El monto a cobrar no puede superar el monto pendiente de la cuota.',
+            ], 422);
+        }
+
+        $socio = $cuota->transaccion->socio;
+
+        if ($socio->estado !== 'activo') {
+            return response()->json([
+                'success' => false,
+                'message' => 'El socio no se encuentra activo para realizar cobros.',
+            ], 422);
+        }
+
+        if (!$socio->tieneSaldoDisponible($montoACobrar)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'El socio no tiene saldo suficiente para abonar el monto indicado.',
             ], 422);
         }
 
         $topeInfo = $socio->estadoTopePostDeposito($prestador->id);
-        if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin'] && ($topeInfo['consumido'] + $cuota->monto) > $topeInfo['tope']) {
+        if ($topeInfo['en_ventana'] && !$topeInfo['liberado_admin'] && ($topeInfo['consumido'] + $montoACobrar) > $topeInfo['tope']) {
             return response()->json([
                 'success' => false,
                 'message' => "Socio inhabilitado temporalmente: supera el tope de $100.000 dentro de las 24 hs posteriores al depósito (disponible nuevamente el {$topeInfo['hasta_texto']} hs).",
             ], 422);
         }
 
-        DB::transaction(function () use ($cuota, $socio) {
+        $resultado = DB::transaction(function () use ($cuota, $socio, $montoACobrar, $request) {
             $socioLocked = Socio::where('id', $socio->id)->lockForUpdate()->firstOrFail();
             $cuotaLocked = Cuota::where('id', $cuota->id)->where('estado', 'pendiente')->lockForUpdate()->firstOrFail();
 
-            if (!$socioLocked->tieneSaldoDisponible($cuotaLocked->monto)) {
-                abort(422, 'El socio no tiene saldo suficiente para abonar la cuota.');
+            $montoCuotaActual = round((float) $cuotaLocked->monto, 2);
+
+            if ($montoACobrar > $montoCuotaActual) {
+                abort(422, 'El monto a cobrar no puede superar el monto pendiente de la cuota.');
             }
 
-            $socioLocked->decrement('saldo_disponible', $cuotaLocked->monto);
-            $cuotaLocked->update([
-                'estado'     => 'cobrada',
-                'cobrada_en' => now(),
-            ]);
+            if (!$socioLocked->tieneSaldoDisponible($montoACobrar)) {
+                abort(422, 'El socio no tiene saldo suficiente para abonar el monto indicado.');
+            }
+
+            $socioLocked->decrement('saldo_disponible', $montoACobrar);
+
+            $remanente = round($montoCuotaActual - $montoACobrar, 2);
+            $cuotaRemanente = null;
+
+            if ($remanente > 0) {
+                // Cobro parcial: se actualiza la cuota cobrada al monto realmente descontado
+                // y se crea una nueva cuota pendiente por el remanente.
+                $cuotaLocked->update([
+                    'monto'      => $montoACobrar,
+                    'estado'     => 'cobrada',
+                    'cobrada_en' => now(),
+                ]);
+
+                $cuotaRemanente = Cuota::create([
+                    'transaccion_id' => $cuotaLocked->transaccion_id,
+                    'periodo_id'     => $cuotaLocked->periodo_id,
+                    'nro_cuota'      => $cuotaLocked->nro_cuota,
+                    'monto'          => $remanente,
+                    'estado'         => 'pendiente',
+                    'cobrada_en'     => null,
+                ]);
+
+                AuditLog::create([
+                    'user_id'         => $request->user()->id,
+                    'accion'          => 'cobro_parcial_cuota',
+                    'modelo'          => 'Cuota',
+                    'modelo_id'       => $cuotaLocked->id,
+                    'valores_antes'   => ['monto' => $montoCuotaActual, 'estado' => 'pendiente'],
+                    'valores_despues' => [
+                        'monto_cobrado'      => $montoACobrar,
+                        'remanente'          => $remanente,
+                        'cuota_remanente_id' => $cuotaRemanente->id,
+                    ],
+                    'ip'              => $request->ip(),
+                ]);
+            } else {
+                $cuotaLocked->update([
+                    'estado'     => 'cobrada',
+                    'cobrada_en' => now(),
+                ]);
+            }
+
+            return [
+                'cuota'           => $cuotaLocked->fresh(),
+                'cuota_remanente' => $cuotaRemanente,
+                'remanente'       => $remanente,
+            ];
         });
+
+        $msg = $resultado['remanente'] > 0
+            ? 'Pago parcial cobrado ($' . number_format($montoACobrar, 0, ',', '.') . '). Quedan $' . number_format($resultado['remanente'], 0, ',', '.') . ' pendientes.'
+            : 'Cuota cobrada exitosamente.';
 
         return response()->json([
             'success' => true,
-            'message' => 'Cuota cobrada exitosamente.',
-            'data'    => $cuota,
+            'message' => $msg,
+            'data'    => $resultado['cuota'],
+            'remanente' => $resultado['remanente'],
         ]);
     }
 
