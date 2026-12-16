@@ -582,11 +582,29 @@ class AdminController extends Controller
 
     public function historialRevisionMesAnterior(Request $request)
     {
-        // Último período general que tuvo acreditaciones
-        $ultimoPeriodo = Periodo::whereHas('acreditaciones', fn($q) => $q->where('estado', 'acreditado'))
+        $fechaActual   = now();
+        $fechaAnterior = now()->subMonthNoOverflow();
+
+        $periodoActual = Periodo::where('mes', $fechaActual->month)
+            ->where('anio', $fechaActual->year)
+            ->first();
+
+        $periodoAnterior = Periodo::where('mes', $fechaAnterior->month)
+            ->where('anio', $fechaAnterior->year)
+            ->first();
+
+        if (!$periodoAnterior) {
+            $periodoAnterior = Periodo::where(function ($q) use ($fechaActual) {
+                $q->where('anio', '<', $fechaActual->year)
+                  ->orWhere(function ($q2) use ($fechaActual) {
+                      $q2->where('anio', $fechaActual->year)
+                         ->where('mes', '<', $fechaActual->month);
+                  });
+            })
             ->orderByDesc('anio')
             ->orderByDesc('mes')
             ->first();
+        }
 
         $socios = Socio::where('estado', 'activo')
             ->where('deposito_automatico', false)
@@ -595,55 +613,67 @@ class AdminController extends Controller
             ->get(['id', 'legajo', 'nombre', 'apellido', 'saldo_disponible']);
 
         $socioIds = $socios->pluck('id');
+        $periodoIds = array_values(array_filter([
+            $periodoAnterior?->id,
+            $periodoActual?->id,
+        ]));
 
-        // En una sola query, sumar acreditaciones por (socio_id, periodo_id) ordenadas del período más reciente al más viejo
-        $resumenPorSocio = DB::table('acreditaciones')
-            ->join('periodos', 'periodos.id', '=', 'acreditaciones.periodo_id')
-            ->whereIn('acreditaciones.socio_id', $socioIds)
-            ->where('acreditaciones.estado', 'acreditado')
-            ->select(
-                'acreditaciones.socio_id',
-                'acreditaciones.periodo_id',
-                'periodos.nombre as periodo_nombre',
-                'periodos.anio',
-                'periodos.mes',
-                DB::raw('SUM(acreditaciones.monto) as monto_total'),
-                DB::raw('MAX(acreditaciones.created_at) as ultima_fecha')
-            )
-            ->groupBy('acreditaciones.socio_id', 'acreditaciones.periodo_id', 'periodos.nombre', 'periodos.anio', 'periodos.mes')
-            ->orderByDesc('periodos.anio')
-            ->orderByDesc('periodos.mes')
-            ->orderByDesc('ultima_fecha')
-            ->get()
-            ->groupBy('socio_id');
+        $resumenPorSocioPeriodo = collect();
+        if (!empty($periodoIds) && $socioIds->isNotEmpty()) {
+            $resumenPorSocioPeriodo = DB::table('acreditaciones')
+                ->whereIn('periodo_id', $periodoIds)
+                ->whereIn('socio_id', $socioIds)
+                ->where('estado', 'acreditado')
+                ->select(
+                    'socio_id',
+                    'periodo_id',
+                    DB::raw('SUM(monto) as monto_total'),
+                    DB::raw('COUNT(*) as cantidad'),
+                    DB::raw('MAX(created_at) as ultima_fecha')
+                )
+                ->groupBy('socio_id', 'periodo_id')
+                ->get()
+                ->groupBy('socio_id');
+        }
 
-        $resultado = $socios->map(function ($socio) use ($resumenPorSocio, $ultimoPeriodo) {
-            $ultimoRegistro = $resumenPorSocio->get($socio->id)?->first();
-            $esUltimoPeriodo = $ultimoRegistro && $ultimoPeriodo
-                ? ((int) $ultimoRegistro->periodo_id === (int) $ultimoPeriodo->id)
-                : false;
+        $resultado = $socios->map(function ($socio) use ($resumenPorSocioPeriodo, $periodoAnterior, $periodoActual) {
+            $registros = $resumenPorSocioPeriodo->get($socio->id, collect())->keyBy('periodo_id');
+
+            $regAnterior = $periodoAnterior ? $registros->get($periodoAnterior->id) : null;
+            $regActual   = $periodoActual ? $registros->get($periodoActual->id) : null;
+
+            $montoAnterior = $regAnterior ? round((float) $regAnterior->monto_total, 2) : 0;
+            $cantAnterior  = $regAnterior ? (int) $regAnterior->cantidad : 0;
+
+            $montoActual = $regActual ? round((float) $regActual->monto_total, 2) : 0;
+            $cantActual  = $regActual ? (int) $regActual->cantidad : 0;
 
             return [
-                'socio_id'          => $socio->id,
-                'legajo'            => $socio->legajo,
-                'nombre'            => $socio->nombre,
-                'apellido'          => $socio->apellido,
-                'saldo_disponible'  => (float) $socio->saldo_disponible,
-                'monto_total'       => $ultimoRegistro ? round((float) $ultimoRegistro->monto_total, 2) : 0,
-                'periodo_id'        => $ultimoRegistro ? (int) $ultimoRegistro->periodo_id : null,
-                'periodo_nombre'    => $ultimoRegistro ? $ultimoRegistro->periodo_nombre : null,
-                'ultima_fecha'      => $ultimoRegistro ? $ultimoRegistro->ultima_fecha : null,
-                'es_ultimo_periodo' => $esUltimoPeriodo,
+                'socio_id'            => $socio->id,
+                'legajo'              => $socio->legajo,
+                'nombre'              => $socio->nombre,
+                'apellido'            => $socio->apellido,
+                'saldo_disponible'    => (float) $socio->saldo_disponible,
+                'monto_total'         => $montoAnterior,
+                'cantidad_anterior'   => $cantAnterior,
+                'periodo_id'          => $regAnterior ? (int) $periodoAnterior->id : null,
+                'periodo_nombre'      => $regAnterior ? $periodoAnterior->nombre : null,
+                'ultima_fecha'        => $regAnterior ? $regAnterior->ultima_fecha : null,
+                'monto_actual'        => $montoActual,
+                'cantidad_actual'     => $cantActual,
+                'ultima_fecha_actual' => $regActual ? $regActual->ultima_fecha : null,
+                'es_ultimo_periodo'   => $montoAnterior > 0,
             ];
         })->sort(function ($a, $b) {
-            // 1) Primero los del último período general, 2) luego períodos anteriores con depósito, 3) sin depósitos
-            $rankA = $a['es_ultimo_periodo'] ? 0 : ($a['monto_total'] > 0 ? 1 : 2);
-            $rankB = $b['es_ultimo_periodo'] ? 0 : ($b['monto_total'] > 0 ? 1 : 2);
-            if ($rankA !== $rankB) return $rankA <=> $rankB;
+            $tieneA = ($a['monto_total'] > 0 || $a['monto_actual'] > 0) ? 0 : 1;
+            $tieneB = ($b['monto_total'] > 0 || $b['monto_actual'] > 0) ? 0 : 1;
+            if ($tieneA !== $tieneB) return $tieneA <=> $tieneB;
 
-            // Dentro del mismo bloque: mayor monto primero, luego apellido
             if ($a['monto_total'] != $b['monto_total']) {
                 return $b['monto_total'] <=> $a['monto_total'];
+            }
+            if ($a['monto_actual'] != $b['monto_actual']) {
+                return $b['monto_actual'] <=> $a['monto_actual'];
             }
             return strcmp($a['apellido'], $b['apellido']);
         })->values();
@@ -651,7 +681,8 @@ class AdminController extends Controller
         return response()->json([
             'success'               => true,
             'data'                  => $resultado,
-            'ultimo_periodo_nombre' => $ultimoPeriodo?->nombre,
+            'ultimo_periodo_nombre' => $periodoAnterior?->nombre ?? ucfirst($fechaAnterior->translatedFormat('F Y')),
+            'periodo_actual_nombre' => $periodoActual?->nombre ?? ucfirst($fechaActual->translatedFormat('F Y')),
         ]);
     }
 
